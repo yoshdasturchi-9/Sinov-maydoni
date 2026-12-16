@@ -1,0 +1,1300 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sinov maydoni</title>
+<meta name="claude:search" content="Geografiya, tarix, Python, matematika va ona tili fanlaridan test yechib oʻrganish sayti. Har bir fanda 70 ta savol: oson, oʻrta, qiyin va expert darajalar, 100 ballik hisob va oʻtish bali. Oʻtgan fan uchun mutaxassislik sertifikati beriladi. Xatolar saqlanib, alohida takrorlanadi. Toʻq yashil va oltin ranglardagi oʻzbek tilidagi viktorina va mashq testlari.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap">
+<style>
+/* Layout: bitta ustunli ish maydoni. Bosh sahifada 5 fan kartasi, testda bitta savol ekranda, sertifikat alohida sahifada.
+   Uslub: to'q yashil fon, oltin urgʻu. Bitta ohang tanlangan, shuning uchun yorugʻ variant yoʻq. */
+:root {
+  --bg: #0A2A1E;
+  --surface: #0F3626;
+  --raised: #154431;
+  --fg: #F1EBD6;
+  --muted: #9FB8A6;
+  --line: #245640;
+  --accent: #D6B14A;
+  --accent-fg: #0A2A1E;
+  --gold: #D6B14A;
+  --gold-hi: #F0D78A;
+  --gold-soft: rgba(214, 177, 74, 0.14);
+  --ok: #7BDCA4;
+  --ok-soft: #17503A;
+  --bad: #FF9E8C;
+  --bad-soft: #4A2B28;
+  --geo: #7FD6C8;
+  --geo-soft: #12443C;
+  --tar: #E6A878;
+  --tar-soft: #4A3322;
+  --py: #EAD27A;
+  --py-soft: #44401A;
+  --mat: #AEBBF2;
+  --mat-soft: #263460;
+  --ona: #F2A9C6;
+  --ona-soft: #4B2B3B;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 760px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-head); margin: 0; text-wrap: balance; }
+h1 { font-family: var(--font-display); font-size: clamp(2.3rem, 8vw, 3.2rem); line-height: 1; letter-spacing: 0.01em; color: var(--gold-hi); }
+h2 { font-size: 1.35rem; line-height: 1.2; }
+h3 { font-size: 1.1rem; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.s-geo { --c: var(--geo); --cs: var(--geo-soft); }
+.s-tar { --c: var(--tar); --cs: var(--tar-soft); }
+.s-py  { --c: var(--py);  --cs: var(--py-soft); }
+.s-mat { --c: var(--mat); --cs: var(--mat-soft); }
+.s-ona { --c: var(--ona); --cs: var(--ona-soft); }
+
+.top { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.lead { color: var(--muted); max-width: 60ch; }
+.rules { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 8px; }
+.rules h3 { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-family: var(--font-body); font-weight: 600; }
+.lvgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.lvbox { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border-radius: 8px; background: var(--gold-soft); min-width: 0; }
+.lvbox b { font-family: var(--font-head); font-size: 0.9375rem; color: var(--gold-hi); }
+.lvbox span { font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pass { font-size: 0.875rem; color: var(--muted); }
+.pass strong { color: var(--fg); font-variant-numeric: tabular-nums; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+.foot { margin-top: 22px; color: var(--muted); font-size: 0.875rem; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--c, var(--gold)); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mark { font-family: var(--font-mono); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.08em; background: var(--cs); color: var(--c); padding: 4px 9px; border-radius: 6px; }
+.count { font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.desc { color: var(--muted); font-size: 0.9375rem; }
+.bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--c, var(--accent)); width: 0; transition: width 0.3s ease; }
+.meta { font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.tag { font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.tag.ok { background: var(--ok-soft); color: var(--ok); }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.practice { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.practice .lab { font-size: 0.8125rem; color: var(--muted); margin-right: 2px; }
+.chip { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 0.8125rem; font-weight: 500; }
+.chip:hover { border-color: var(--c); background: var(--cs); }
+
+.btn { padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font-weight: 500; font-size: 0.9375rem; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn.primary:hover { background: var(--gold-hi); border-color: var(--gold-hi); }
+.btn.primary { font-weight: 600; }
+.btn.ghost { border-color: transparent; background: transparent; color: var(--muted); padding-inline: 8px; }
+.btn.ghost:hover { color: var(--fg); }
+.btn.warn { border-color: var(--bad); color: var(--bad); }
+
+.qhead { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.qhead .spacer { flex: 1; }
+.qcount { font-family: var(--font-mono); font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.qbar { margin-bottom: 18px; }
+.qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.lvtag { align-self: flex-start; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 6px; background: var(--bg); color: var(--muted); font-variant-numeric: tabular-nums; }
+.lvtag.expert { background: var(--cs); color: var(--c); }
+.qtext { font-family: var(--font-head); font-size: 1.25rem; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.code { margin: 0; font-family: var(--font-mono); font-size: 0.9375rem; line-height: 1.6; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; white-space: pre; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { display: flex; align-items: flex-start; gap: 12px; text-align: left; width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); min-width: 0; }
+.opt:hover:not([disabled]) { border-color: var(--c); background: var(--cs); }
+.letter { flex: none; width: 26px; height: 26px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 600; background: var(--bg); color: var(--muted); }
+.otext { min-width: 0; overflow-wrap: anywhere; padding-top: 2px; }
+.opt[disabled] { cursor: default; }
+.opt.ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.ok .letter { background: var(--ok); color: var(--bg); }
+.opt.bad { border-color: var(--bad); background: var(--bad-soft); }
+.opt.bad .letter { background: var(--bad); color: var(--bg); }
+.opt.dim { opacity: 0.6; }
+
+.answer { display: flex; flex-direction: column; gap: 8px; }
+.answer label { font-size: 0.875rem; color: var(--muted); }
+.arow { display: flex; flex-wrap: wrap; gap: 8px; }
+.arow input { flex: 1 1 180px; min-width: 0; font: inherit; font-family: var(--font-mono); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.arow input:disabled { opacity: 0.8; }
+.arow input.ok { border-color: var(--ok); background: var(--ok-soft); }
+.arow input.bad { border-color: var(--bad); background: var(--bad-soft); }
+
+.fb { border-radius: 10px; padding: 12px 14px; font-size: 0.9375rem; }
+.fb.ok { background: var(--ok-soft); }
+.fb.bad { background: var(--bad-soft); }
+.fb strong { display: block; font-family: var(--font-head); margin-bottom: 2px; }
+.fb.ok strong { color: var(--ok); }
+.fb.bad strong { color: var(--bad); }
+.nextrow { display: flex; justify-content: flex-end; }
+.hint { font-size: 0.8125rem; color: var(--muted); margin-top: 12px; }
+
+.score { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-bottom: 20px; }
+.big { font-family: var(--font-head); font-size: clamp(3rem, 14vw, 4.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--c); }
+.big small { font-size: 0.35em; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+.score .sub { color: var(--muted); }
+.tablewrap { overflow-x: auto; margin: 4px 0 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 10px 14px; text-align: left; white-space: nowrap; }
+th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); }
+td + td, th + th { text-align: right; }
+tr + tr td { border-top: 1px solid var(--line); }
+tfoot td { font-weight: 600; }
+.review { display: flex; flex-direction: column; gap: 12px; margin: 22px 0; }
+.rv { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rv .q { font-weight: 600; }
+.rv .num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+.rv .line { font-size: 0.9375rem; overflow-wrap: anywhere; }
+.rv .yours { color: var(--bad); }
+.rv .right { color: var(--ok); }
+.rv .why { font-size: 0.875rem; color: var(--muted); }
+.perfect { color: var(--ok); font-weight: 600; margin: 18px 0; }
+
+
+.nameform { display: flex; flex-direction: column; gap: 6px; margin: 0 0 16px; }
+.nameform label { font-size: 0.875rem; color: var(--muted); }
+.nameform input { font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); min-width: 0; }
+.frame { padding: 8px; border-radius: 10px; background: linear-gradient(135deg, #F4DE9A 0%, #B8902C 32%, #F0D78A 55%, #A98324 100%); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+.cert { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: clamp(30px, 7vw, 56px) clamp(22px, 6vw, 56px); border-radius: 4px; background-color: #0B2D20; background-image: radial-gradient(ellipse at 50% 0%, rgba(30, 110, 78, 0.55) 0%, rgba(11, 45, 32, 0) 62%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 2 26 14 14 26 2 14Z' fill='none' stroke='%23D6B14A' stroke-opacity='0.07' stroke-width='1'/%3E%3C/svg%3E"); box-shadow: inset 0 0 0 1px rgba(214, 177, 74, 0.55), inset 0 0 0 7px #0B2D20, inset 0 0 0 8px rgba(214, 177, 74, 0.35); }
+.cert .corner { position: absolute; width: 34px; height: 34px; border: 2px solid var(--gold); pointer-events: none; }
+.cert .corner::after { content: ""; position: absolute; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+.cert .corner.tl { top: 18px; left: 18px; border-right: 0; border-bottom: 0; }
+.cert .corner.tl::after { top: -4px; left: -4px; }
+.cert .corner.tr { top: 18px; right: 18px; border-left: 0; border-bottom: 0; }
+.cert .corner.tr::after { top: -4px; right: -4px; }
+.cert .corner.bl { bottom: 18px; left: 18px; border-right: 0; border-top: 0; }
+.cert .corner.bl::after { bottom: -4px; left: -4px; }
+.cert .corner.br { bottom: 18px; right: 18px; border-left: 0; border-top: 0; }
+.cert .corner.br::after { bottom: -4px; right: -4px; }
+.cert .brand { display: flex; align-items: center; gap: 10px; color: var(--gold); }
+.cert .brand svg { width: 22px; height: 22px; flex: none; }
+.cert .brand span { font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 600; }
+.cert .ctitle { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 7.4vw, 3.4rem); line-height: 1.05; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold-hi); background: linear-gradient(180deg, #FBEBB4 0%, #D6B14A 60%, #B8902C 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin: 2px 0 0; text-wrap: balance; }
+.cert .rule { display: flex; align-items: center; gap: 10px; width: min(320px, 70%); color: var(--gold); }
+.cert .rule::before, .cert .rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, currentColor); }
+.cert .rule::after { background: linear-gradient(270deg, transparent, currentColor); }
+.cert .rule i { width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); flex: none; }
+.cert .given { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; }
+.cert .cname { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 9vw, 3.2rem); line-height: 1.1; color: var(--fg); max-width: 100%; overflow-wrap: anywhere; }
+.cert .cname.empty { color: var(--muted); font-style: italic; font-weight: 600; }
+.cert .ctext { max-width: 44ch; color: #D9D3BE; font-size: 0.9375rem; }
+.cert .csubj { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 6vw, 2.2rem); color: var(--gold-hi); letter-spacing: 0.02em; }
+.cert .ring { position: relative; width: 132px; height: 132px; margin: 4px 0; }
+.cert .ring svg { width: 100%; height: 100%; display: block; transform: rotate(-90deg); }
+.cert .ring .val { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.cert .ring .val b { font-family: var(--font-head); font-size: 2rem; font-weight: 700; color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+.cert .ring .val span { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+.cert .lvrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.cert .lvrow span { font-size: 0.75rem; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(214, 177, 74, 0.45); color: #E7DFC2; font-variant-numeric: tabular-nums; }
+.cert .cfoot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 12px; width: 100%; margin-top: 10px; }
+.cert .cfield { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding-top: 8px; border-top: 1px solid rgba(214, 177, 74, 0.6); }
+.cert .cfield b { font-variant-numeric: tabular-nums; font-size: 0.9375rem; overflow-wrap: anywhere; }
+.cert .cfield span { font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.cert .medal { width: 92px; height: 112px; flex: none; margin-bottom: -4px; }
+.cert .medal svg { width: 100%; height: 100%; display: block; }
+.cert .cnote { font-size: 0.6875rem; color: var(--muted); max-width: 52ch; margin-top: 4px; }
+@media (max-width: 420px) {
+  .cert .corner { width: 24px; height: 24px; }
+  .cert .corner.tl, .cert .corner.tr { top: 14px; } .cert .corner.bl, .cert .corner.br { bottom: 14px; }
+  .cert .corner.tl, .cert .corner.bl { left: 14px; } .cert .corner.tr, .cert .corner.br { right: 14px; }
+  .cert .medal { width: 76px; height: 94px; }
+}
+
+/* ===== Yangilangan dizayn: hero, statistika, reyting, nishonlar, yorugʻ rejim, animatsiyalar ===== */
+:root[data-theme="light"] {
+  --bg:#F5F0E1; --surface:#FFFDF6; --raised:#F0E9D2; --fg:#10281D; --muted:#546F5E; --line:#DCD2B3;
+  --accent:#0F5A3E; --accent-fg:#FFFFFF; --gold:#A47E14; --gold-hi:#7A5A08; --gold-soft:rgba(164,126,20,0.13);
+  --ok:#0C7A48; --ok-soft:#DCF2E4; --bad:#B2361F; --bad-soft:#FBE2DC;
+  --geo:#0B7468; --geo-soft:#D6F0EB; --tar:#A2511A; --tar-soft:#F8E4D2; --py:#856800; --py-soft:#F5ECC2;
+  --mat:#3B4BB0; --mat-soft:#E2E6FA; --ona:#AE3568; --ona-soft:#F9E0EB;
+  color-scheme: light;
+}
+.frame, .cert { --fg:#F1EBD6; --muted:#9FB8A6; --gold:#D6B14A; --gold-hi:#F0D78A; }
+.cert { color:#F1EBD6; }
+
+@keyframes rise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+@keyframes pop { 0% { transform:scale(0.985); } 50% { transform:scale(1.02); } 100% { transform:none; } }
+@keyframes shake { 20% { transform:translateX(-5px); } 40% { transform:translateX(5px); } 60% { transform:translateX(-3px); } 80% { transform:translateX(3px); } }
+@keyframes cf { 0% { opacity:1; transform:translateY(0) rotate(0); } 100% { opacity:0; transform:translateY(300px) rotate(600deg); } }
+
+.hero { position:relative; overflow:hidden; display:flex; flex-direction:column; gap:10px; padding:20px 20px 22px; margin-bottom:16px; border:1px solid var(--line); border-radius:16px; background:radial-gradient(120% 160% at 0% 0%, var(--gold-soft) 0%, transparent 55%), var(--surface); animation:rise 0.4s ease backwards; }
+.hero > * { position:relative; }
+.hero::before, .hero::after { content:""; position:absolute; border:1px solid var(--gold); opacity:0.22; transform:rotate(45deg); pointer-events:none; }
+.hero::before { width:150px; height:150px; right:-50px; top:-60px; }
+.hero::after { width:90px; height:90px; right:-18px; top:-28px; }
+.hero-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.eyebrow { display:inline-flex; align-items:center; gap:8px; color:var(--gold); font-size:0.75rem; font-weight:600; letter-spacing:0.24em; text-transform:uppercase; }
+.eyebrow svg { width:16px; height:16px; display:block; }
+.btn.ghost.theme { padding:6px 12px; font-size:0.8125rem; border-color:var(--line); }
+
+.stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:16px; animation:rise 0.4s ease backwards; animation-delay:0.05s; }
+.stat { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:2px; min-width:0; }
+.stat .lab { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); font-weight:600; }
+.stat .val { font-family:var(--font-head); font-size:1.7rem; font-weight:700; color:var(--gold-hi); font-variant-numeric:tabular-nums; line-height:1.15; }
+.stat .val small { font-size:0.5em; color:var(--muted); font-weight:500; }
+.stat .sub { font-size:0.8125rem; color:var(--muted); }
+
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:18px; display:flex; flex-direction:column; gap:12px; animation:rise 0.4s ease backwards; }
+.panel h3 { font-size:0.8125rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); font-family:var(--font-body); font-weight:600; }
+.rank { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; }
+.rank b { font-family:var(--font-display); font-size:1.6rem; line-height:1.1; color:var(--gold-hi); }
+.lb { display:flex; flex-direction:column; gap:10px; margin:0; padding:0; list-style:none; }
+.lb li { display:grid; grid-template-columns:28px 52px 1fr auto; align-items:center; gap:10px; }
+.lb .pos { font-family:var(--font-mono); font-weight:600; color:var(--muted); }
+.lb li:first-child .pos { color:var(--gold-hi); }
+.lb .nm { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.lb .sc { font-family:var(--font-mono); font-size:0.875rem; font-variant-numeric:tabular-nums; }
+.badges { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px; }
+.bdg { display:flex; flex-direction:column; gap:2px; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); opacity:0.6; }
+.bdg b { font-size:0.9375rem; }
+.bdg span { font-size:0.8125rem; color:var(--muted); }
+.bdg .st { font-style:normal; font-size:0.6875rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+.bdg.on { opacity:1; border-color:var(--gold); background:var(--gold-soft); }
+.bdg.on b { color:var(--gold-hi); }
+.bdg.on .st { color:var(--ok); }
+
+.card { animation:rise 0.4s ease backwards; transition:transform 0.18s ease, box-shadow 0.18s ease; }
+.card:hover { transform:translateY(-3px); box-shadow:0 12px 28px rgba(0, 0, 0, 0.22); }
+.grid .card:nth-child(2) { animation-delay:0.05s; }
+.grid .card:nth-child(3) { animation-delay:0.1s; }
+.grid .card:nth-child(4) { animation-delay:0.15s; }
+.grid .card:nth-child(5) { animation-delay:0.2s; }
+.bar { height:8px; border-radius:4px; }
+
+.qhead { position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0; margin-bottom:8px; }
+.enter { animation:rise 0.3s ease backwards; }
+.runchip { font-family:var(--font-mono); font-size:0.75rem; font-weight:600; padding:3px 9px; border-radius:999px; background:var(--gold-soft); color:var(--gold-hi); animation:pop 0.3s ease; }
+.opt { min-height:52px; transition:border-color 0.15s, background 0.15s, transform 0.15s; }
+.opt:hover:not([disabled]) { transform:translateX(2px); }
+.opt.ok { animation:pop 0.35s ease; }
+.opt.bad { animation:shake 0.4s ease; }
+.fb { animation:rise 0.25s ease backwards; }
+.score { position:relative; overflow:hidden; animation:rise 0.35s ease backwards; }
+.frame, .rv { animation:rise 0.35s ease backwards; }
+.cf { position:absolute; top:-14px; width:7px; height:12px; border-radius:1px; opacity:0; animation:cf 1.9s ease-in forwards; pointer-events:none; }
+.streaknote { display:flex; flex-direction:column; gap:2px; }
+@keyframes pulse { 50% { opacity:0.55; } }
+.tmr { font-family:var(--font-mono); font-size:0.8125rem; font-weight:600; padding:3px 9px; border-radius:999px; background:var(--cs); color:var(--c); font-variant-numeric:tabular-nums; }
+.tmr.low { background:var(--bad-soft); color:var(--bad); animation:pulse 1s infinite; }
+.timerp { margin:0 0 18px; }
+.hist svg { width:100%; height:auto; display:block; }
+.hist .hg { stroke:var(--line); stroke-width:1; }
+.hist .ht { fill:var(--muted); font-size:10px; font-family:var(--font-mono); }
+.hist .hp { stroke:var(--gold); stroke-width:1.2; stroke-dasharray:4 4; }
+.hist .hl { fill:none; stroke:var(--c); stroke-width:2; stroke-linejoin:round; }
+.hist .hd { fill:var(--c); }
+.legend { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.hrec { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px; font-size:0.9375rem; }
+.hrec li { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.hrec .sc { font-family:var(--font-mono); font-variant-numeric:tabular-nums; }
+.chip.on { border-color:var(--gold); background:var(--gold-soft); color:var(--gold-hi); }
+.timerp .chip:hover { border-color:var(--gold); background:var(--gold-soft); }
+.gboard { display:flex; flex-direction:column; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+.gb { display:flex; flex-direction:column; gap:8px; margin:0; padding:0; list-style:none; }
+.gb li { display:grid; grid-template-columns:28px 1fr auto; gap:10px; align-items:center; padding:8px 10px; border-radius:8px; background:var(--bg); min-width:0; }
+.gb li.me { background:var(--gold-soft); }
+.gb .pos { font-family:var(--font-mono); font-weight:600; color:var(--muted); }
+.gb li:first-child .pos { color:var(--gold-hi); }
+.gb .who { display:flex; flex-direction:column; min-width:0; overflow-wrap:anywhere; }
+.gb .who small { color:var(--muted); font-size:0.8125rem; }
+.gb .sc { font-family:var(--font-mono); font-size:0.9375rem; font-variant-numeric:tabular-nums; }
+.gb li.me .who span { color:var(--gold-hi); font-weight:600; }
+.newbadge { color:var(--gold-hi); font-weight:600; }
+
+@media (max-width: 480px) {
+  .hero { padding:16px; }
+  .qcard { padding:16px; }
+  .lb li { grid-template-columns:22px 44px 1fr auto; gap:8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+"use strict";
+
+var DATA = {"geo":{"items":[{"t":"m","q":"Oʻzbekistonning poytaxti qaysi shahar?","o":["Toshkent","Samarqand","Buxoro","Namangan"],"e":"Toshkent 1930-yildan beri Oʻzbekiston poytaxti."},{"t":"m","q":"Eng katta okean qaysi?","o":["Tinch okeani","Atlantika okeani","Hind okeani","Shimoliy Muz okeani"],"e":"Tinch okeani Yer yuzasining uchdan bir qismidan koʻprogʻini egallaydi."},{"t":"m","q":"Sahroi Kabir choʻli qaysi qitʼada joylashgan?","o":["Afrika","Osiyo","Avstraliya","Janubiy Amerika"],"e":"Sahroi Kabir Afrikaning shimolida joylashgan dunyodagi eng katta issiq choʻl."},{"t":"m","q":"Yaponiyaning poytaxti qaysi shahar?","o":["Tokio","Osaka","Kioto","Seul"],"e":"Tokio Yaponiyaning poytaxti va eng yirik shahri."},{"t":"m","q":"Maydoni boʻyicha dunyodagi eng katta davlat qaysi?","o":["Rossiya","Xitoy","Kanada","AQSH"],"e":"Rossiya maydoni boʻyicha dunyoda birinchi oʻrinda."},{"t":"m","q":"Dunyodagi eng baland choʻqqi qaysi?","o":["Jomolungma (Everest)","K2 (Chogori)","Elbrus","Kilimanjaro"],"e":"Jomolungma Himoloyda joylashgan, balandligi taxminan 8849 m."},{"t":"m","q":"Amazonka daryosi qaysi qitʼada oqadi?","o":["Janubiy Amerika","Afrika","Osiyo","Yevropa"],"e":"Amazonka Janubiy Amerikadagi eng suvli daryo."},{"t":"m","q":"Oʻzbekiston qaysi qitʼada joylashgan?","o":["Osiyo","Yevropa","Afrika","Shimoliy Amerika"],"e":"Oʻzbekiston Markaziy Osiyoda joylashgan."},{"t":"m","q":"Braziliyaning poytaxti qaysi shahar?","o":["Brasilia","Rio-de-Janeyro","San-Paulu","Buenos-Ayres"],"e":"Brasilia 1960-yilda poytaxt boʻlgan. Rio-de-Janeyro undan oldin poytaxt edi."},{"t":"m","q":"Yer Quyosh atrofini taxminan qancha vaqtda bir marta aylanib chiqadi?","o":["365 kun (1 yil)","30 kun","24 soat","10 yil"],"e":"Yerning Quyosh atrofida toʻliq aylanishi taxminan 365 kun davom etadi."},{"t":"m","q":"Eng sovuq, muz bilan qoplangan qitʼa qaysi?","o":["Antarktida","Avstraliya","Afrika","Janubiy Amerika"],"e":"Antarktida deyarli butunlay muz bilan qoplangan."},{"t":"m","q":"Misrning poytaxti qaysi shahar?","o":["Qohira","Iskandariya","Luksor","Asvon"],"e":"Qohira Nil daryosi boʻyida joylashgan."},{"t":"m","q":"Qoraqalpogʻiston Respublikasining poytaxti qaysi shahar?","o":["Nukus","Xiva","Urganch","Qoʻngʻirot"],"e":"Nukus Qoraqalpogʻistonning poytaxti."},{"t":"m","q":"Dunyodagi eng katta orol qaysi?","o":["Grenlandiya","Madagaskar","Yangi Gvineya","Kalimantan"],"e":"Grenlandiya dunyodagi eng katta orol (qitʼalar hisobga olinmaydi)."},{"t":"m","q":"Quyosh sistemasida Yerga eng yaqin tabiiy yoʻldosh qaysi?","o":["Oy","Mars","Venera","Fobos"],"e":"Oy Yerning yagona tabiiy yoʻldoshi."},{"t":"m","q":"Orol dengizi qaysi ikki davlat hududida joylashgan?","o":["Oʻzbekiston va Qozogʻiston","Oʻzbekiston va Turkmaniston","Qozogʻiston va Qirgʻiziston","Tojikiston va Oʻzbekiston"],"e":"Orol dengizi Oʻzbekiston (Qoraqalpogʻiston) va Qozogʻiston oraligʻida. Uning suv sathi keskin pasaygan."},{"t":"m","q":"Qizilqum choʻli qaysi daryolar oraligʻida joylashgan?","o":["Amudaryo va Sirdaryo","Zarafshon va Qashqadaryo","Volga va Don","Nil va Kongo"],"e":"Qizilqum Amudaryo va Sirdaryo oraligʻidagi katta choʻl."},{"t":"m","q":"Fargʻona vodiysidan oqib oʻtadigan asosiy daryo qaysi?","o":["Sirdaryo","Zarafshon","Amudaryo","Surxondaryo"],"e":"Sirdaryo Norin va Qoradaryoning qoʻshilishidan hosil boʻladi va Fargʻona vodiysidan oqib oʻtadi."},{"t":"m","q":"Dunyodagi eng chuqur okean xandagi qaysi?","o":["Mariana xandagi","Puerto-Riko xandagi","Yava xandagi","Tonga xandagi"],"e":"Mariana xandagi Tinch okeanida joylashgan."},{"t":"m","q":"Maydoni boʻyicha Oʻzbekistonning eng katta viloyati qaysi?","o":["Navoiy viloyati","Qashqadaryo viloyati","Buxoro viloyati","Xorazm viloyati"],"e":"Viloyatlar orasida Navoiy eng katta. Qoraqalpogʻiston Respublikasi esa undan ham katta."},{"t":"m","q":"Nil daryosi qaysi dengizga quyiladi?","o":["Oʻrta dengiz","Qizil dengiz","Qora dengiz","Kaspiy dengizi"],"e":"Nil Misrda delta hosil qilib Oʻrta dengizga quyiladi."},{"t":"m","q":"Oʻzbekiston nechta davlat bilan quruqlikdagi chegaraga ega?","o":["5 ta","3 ta","4 ta","6 ta"],"e":"Qozogʻiston, Qirgʻiziston, Tojikiston, Afgʻoniston va Turkmaniston bilan."},{"t":"m","q":"Dunyodagi eng uzun togʻ tizmasi qaysi?","o":["Andlar","Himoloy","Alp","Kavkaz"],"e":"Andlar Janubiy Amerika gʻarbida taxminan 7000 km choʻzilgan."},{"t":"m","q":"Dunyodagi eng katta koʻl (suv yuzasi boʻyicha) qaysi?","o":["Kaspiy dengizi","Yuqori koʻl","Viktoriya koʻli","Baykal koʻli"],"e":"Kaspiy yopiq suv havzasi boʻlib, dunyodagi eng katta koʻl hisoblanadi."},{"t":"m","q":"Dunyodagi eng chuqur koʻl qaysi?","o":["Baykal","Tanganyika","Orol","Issiqkoʻl"],"e":"Baykal koʻli Sibirda joylashgan, chuqurligi 1600 m dan ortiq."},{"t":"m","q":"Hindistonning poytaxti qaysi shahar?","o":["Nyu-Dehli","Mumbay","Kolkata","Bangalor"],"e":"Nyu-Dehli Hindistonning poytaxti."},{"t":"m","q":"Avstraliyaning poytaxti qaysi shahar?","o":["Kanberra","Sidney","Melburn","Perf"],"e":"Kanberra poytaxt. Sidney eng yirik shahar."},{"t":"m","q":"Surxondaryo viloyatining markazi qaysi shahar?","o":["Termiz","Qarshi","Denov","Shahrisabz"],"e":"Termiz Surxondaryo viloyatining markazi, Amudaryo boʻyida joylashgan."},{"t":"m","q":"Zarafshon daryosi qaysi shaharlar yonidan oqib oʻtadi?","o":["Samarqand va Buxoro","Toshkent va Namangan","Termiz va Qarshi","Xiva va Urganch"],"e":"Zarafshon Samarqand va Buxoro vohalarini suv bilan taʼminlaydi."},{"t":"m","q":"Oʻzbekistonning eng baland choʻqqisi qaysi?","o":["Hazrati Sulton","Chimyon","Ugom","Boysuntov"],"e":"Hazrati Sulton choʻqqisi Hisor tizmasida joylashgan, balandligi taxminan 4643 m."},{"t":"m","q":"Mongoliyaning poytaxti qaysi shahar?","o":["Ulan-Bator","Astana","Bishkek","Pekin"],"e":"Ulan-Bator Mongoliyaning poytaxti."},{"t":"m","q":"Dunyodagi eng baland sharshara — Anxel qaysi davlatda joylashgan?","o":["Venesuela","Braziliya","Argentina","Kolumbiya"],"e":"Anxel sharsharasi Venesuelada, balandligi taxminan 979 m."},{"t":"m","q":"Panama kanali qaysi okeanlarni bogʻlaydi?","o":["Atlantika va Tinch okeanlari","Hind va Tinch okeanlari","Atlantika va Hind okeanlari","Shimoliy Muz va Atlantika okeanlari"],"e":"Panama kanali Atlantika va Tinch okeanlarini birlashtiradi."},{"t":"m","q":"Suvaysh kanali qaysi dengizlarni bogʻlaydi?","o":["Qizil va Oʻrta dengizlarni","Qora va Kaspiy dengizlarini","Qizil va Arab dengizlarini","Baltika va Shimoliy dengizlarni"],"e":"Suvaysh kanali Misrda Qizil dengiz bilan Oʻrta dengizni bogʻlaydi."},{"t":"m","q":"Chorvoq suv ombori qaysi viloyatda joylashgan?","o":["Toshkent viloyati","Samarqand viloyati","Fargʻona viloyati","Surxondaryo viloyati"],"e":"Chorvoq suv ombori Toshkent viloyatida, Chirchiq daryosi havzasida."},{"t":"m","q":"Qoraqum choʻlining katta qismi qaysi davlat hududida?","o":["Turkmaniston","Oʻzbekiston","Qozogʻiston","Eron"],"e":"Qoraqum choʻlining katta qismi Turkmanistonda."},{"t":"m","q":"Ural togʻlari qaysi ikki qitʼa chegarasidan oʻtadi?","o":["Yevropa va Osiyo","Osiyo va Afrika","Yevropa va Afrika","Osiyo va Shimoliy Amerika"],"e":"Ural togʻlari Yevropa va Osiyo orasidagi an'anaviy chegara."},{"t":"m","q":"Oʻlik dengiz qaysi mintaqada joylashgan?","o":["Yaqin Sharqda (Isroil va Iordaniya oraligʻida)","Markaziy Osiyoda","Shimoliy Afrikada","Janubiy Amerikada"],"e":"Oʻlik dengiz juda sho'r, Isroil va Iordaniya oraligʻida."},{"t":"m","q":"Quyidagi daryolardan qaysi biri Shimoliy Muz okeaniga quyiladi?","o":["Lena","Volga","Amudaryo","Gang"],"e":"Lena Sibirda oqadi va Shimoliy Muz okeani havzasiga quyiladi."},{"t":"m","q":"Muson iqlimi eng xarakterli boʻlgan hudud qaysi?","o":["Janubiy va Janubi-Sharqiy Osiyo","Shimoliy Yevropa","Markaziy Afrika choʻllari","Shimoliy Amerikaning ichki qismi"],"e":"Muson shamollari yozda yogʻin, qishda quruq havo olib keladi."},{"t":"m","q":"Yevropa iqlimini isitadigan issiq okean oqimi qaysi?","o":["Golfstrim","Peru oqimi","Labrador oqimi","Kuroshio"],"e":"Golfstrim Atlantika okeanida Yevropaning gʻarbiga issiqlik olib keladi."},{"t":"m","q":"Tinch okeani atrofidagi vulkanlar va zilzila kamari nima deb ataladi?","o":["Olovli halqa","Buyuk Ipak yoʻli","Ekvator kamari","Mariana halqasi"],"e":"Olovli halqa — Tinch okeani chetlarida vulkan va zilzilalar koʻp zona."},{"t":"m","q":"Oʻzbekiston iqlimi qanday?","o":["Keskin kontinental","Dengiz iqlimi","Muson iqlimi","Ekvatorial iqlim"],"e":"Oʻzbekistonda yoz issiq, qish sovuq va yogʻin kam."},{"t":"m","q":"Pomir togʻlari asosan qaysi davlat hududida?","o":["Tojikiston","Qozogʻiston","Turkmaniston","Mongoliya"],"e":"Pomirning katta qismi Tojikiston hududida."},{"t":"m","q":"Ustyurt platosi qaysi ikki dengiz oraligʻida joylashgan?","o":["Kaspiy va Orol","Qora va Kaspiy","Orol va Baltika","Oʻrta va Qizil"],"e":"Ustyurt platosi Kaspiy dengizi bilan Orol dengizi oraligʻidagi tekislik."},{"t":"x","q":"Xarita masshtabi 1:50 000. Xaritada 4 sm boʻlgan masofa haqiqatda necha metr?","ans":["2000"],"e":"4 sm × 50 000 = 200 000 sm = 2000 m."},{"t":"x","q":"Masshtab 1:100 000. Haqiqiy masofa 12 km boʻlsa, xaritada necha santimetr boʻladi?","ans":["12"],"e":"12 km = 1 200 000 sm. 1 200 000 / 100 000 = 12 sm."},{"t":"x","q":"Togʻ etagida harorat +24 °C. Har 1000 m balandlikka 6 °C pasayadi. 3000 m balandlikda harorat necha daraja boʻladi?","ans":["6"],"e":"24 − 3 × 6 = 6 °C."},{"t":"x","q":"Hudud aholisi 4,5 mln kishi, maydoni 15 000 km². Aholi zichligi necha kishi/km²?","ans":["300"],"e":"4 500 000 / 15 000 = 300."},{"t":"x","q":"London (UTC+0) da soat 08:00. Toshkent (UTC+5) da soat necha boʻladi? (soat:daqiqa yoki faqat soat)","ans":["13","13:00","13.00"],"e":"Toshkent London vaqtidan 5 soat oldinda: 08:00 + 5 = 13:00."},{"t":"x","q":"Ikki joyning uzunlik farqi 45°. Mahalliy vaqt farqi necha soat?","ans":["3"],"e":"15° uzunlik = 1 soat. 45 / 15 = 3 soat."},{"t":"x","q":"Greenvichda (0° meridian) soat 12:00 boʻlganda 60° sharqiy uzunlikda mahalliy vaqt necha? (soat)","ans":["16","16:00","16.00"],"e":"60° / 15° = 4 soat. 12:00 + 4 = 16:00."},{"t":"x","q":"Togʻ choʻqqisining absolyut balandligi 3200 m, etagidagi vodiyniki 800 m. Nisbiy balandlik necha metr?","ans":["2400"],"e":"3200 − 800 = 2400 m."},{"t":"x","q":"Daryo manbai 2400 m, quyilish joyi 400 m balandlikda, uzunligi 500 km. Qiyaligi necha m/km?","ans":["4"],"e":"(2400 − 400) / 500 = 4 m/km."},{"t":"x","q":"Daryo manbai 1850 m, quyilish joyi 250 m balandlikda, uzunligi 640 km. Qiyaligi necha m/km?","ans":["2.5","2,5"],"e":"(1850 − 250) / 640 = 2,5 m/km."},{"t":"x","q":"Tugʻilish 25 ‰, oʻlim 9 ‰. Tabiiy oʻsish necha promille (‰)?","ans":["16"],"e":"25 − 9 = 16 ‰."},{"t":"x","q":"Aholi soni 8 mln, yillik oʻsish 2 %. Bir yildan keyin aholi necha million boʻladi?","ans":["8.16","8,16"],"e":"8 × 1,02 = 8,16 mln."},{"t":"x","q":"Iyulning oʻrtacha harorati +32 °C, yanvarniki −8 °C. Yillik harorat amplitudasi necha daraja?","ans":["40"],"e":"32 − (−8) = 40 °C."},{"t":"x","q":"1 mm yogʻin 1 m² yerga 1 litr suv beradi. 1 gektar (10 000 m²) yerga 600 mm yogʻin yogʻsa, necha m³ suv tushadi?","ans":["6000"],"e":"600 mm = 0,6 m. 10 000 × 0,6 = 6000 m³."},{"t":"x","q":"Meridian boʻylab 1° taxminan 111 km. 30° va 50° shimoliy kenglik oraligʻidagi masofa necha km?","ans":["2220"],"e":"(50 − 30) × 111 = 2220 km."},{"t":"x","q":"Har 10,5 m koʻtarilganda bosim 1 mm simob ustuniga kamayadi. Dengiz sathida 760 mm boʻlsa, 2100 m balandlikda necha mm boʻladi?","ans":["560"],"e":"2100 / 10,5 = 200. 760 − 200 = 560 mm."},{"t":"x","q":"Teng kunlik kuni (21-mart) 40° shimoliy kenglikda Quyoshning tush paytidagi balandligi necha daraja?","ans":["50"],"e":"h = 90° − 40° = 50°."},{"t":"x","q":"Bir kunda harorat soat 06:00 da +10, 14:00 da +22 va 22:00 da +16 °C boʻldi. Oʻrtacha sutkalik harorat necha daraja?","ans":["16"],"e":"(10 + 22 + 16) / 3 = 16 °C."},{"t":"x","q":"Daryo oqim tezligi 2 m/s, koʻndalang kesim yuzi 150 m². Suv sarfi necha m³/s?","ans":["300"],"e":"Q = v · S = 2 × 150 = 300 m³/s."},{"t":"x","q":"Masshtab 1:200 000. Xaritada 5 sm × 3 sm toʻgʻri toʻrtburchak chizilgan. Haqiqiy yuzasi necha km²?","ans":["60"],"e":"5 sm = 10 km, 3 sm = 6 km. 10 × 6 = 60 km²."},{"t":"x","q":"Aholi zichligi 120 kishi/km², maydoni 25 000 km². Aholi necha million kishi?","ans":["3"],"e":"120 × 25 000 = 3 000 000, ya'ni 3 mln."},{"t":"x","q":"1 m³ havoda 20 g suv bugʻi toʻyinish chegarasi. Havoda 15 g bor. Nisbiy namlik necha foiz?","ans":["75"],"e":"15 / 20 × 100 = 75 %."},{"t":"x","q":"Absolyut namlik 6 g/m³, toʻyinish chegarasi 24 g/m³. Nisbiy namlik necha foiz?","ans":["25"],"e":"6 / 24 × 100 = 25 %."},{"t":"x","q":"Nyu-York (UTC−5) da soat 09:00. Toshkent (UTC+5) da soat necha? (soat)","ans":["19","19:00","19.00"],"e":"Farq 10 soat. 09:00 + 10 = 19:00."},{"t":"x","q":"Kema ovoz signali okean tubiga borib 8 sekundda qaytdi. Ovozning suvdagi tezligi 1500 m/s. Chuqurlik necha metr?","ans":["6000"],"e":"Signal ikki marta yoʻl bosadi: 1500 × 8 / 2 = 6000 m."}]},"tar":{"items":[{"t":"m","q":"Oʻzbekiston mustaqilligi qaysi yilda eʼlon qilingan?","o":["1991-yil","1989-yil","1990-yil","1992-yil"],"e":"Mustaqillik 1991-yil 31-avgustda eʼlon qilingan, bayram 1-sentabrda nishonlanadi."},{"t":"m","q":"Amir Temur qaysi yilda tugʻilgan?","o":["1336-yil","1405-yil","1219-yil","1370-yil"],"e":"Amir Temur 1336-yilda Kesh (hozirgi Shahrisabz) yaqinida tugʻilgan."},{"t":"m","q":"Oʻzbekistonda Mustaqillik kuni qachon nishonlanadi?","o":["1-sentabr","31-avgust","8-dekabr","21-mart"],"e":"Mustaqillik kuni har yili 1-sentabrda nishonlanadi."},{"t":"m","q":"Konstitutsiya kuni qachon nishonlanadi?","o":["8-dekabr","1-sentabr","9-may","21-mart"],"e":"Konstitutsiya 1992-yil 8-dekabrda qabul qilingan."},{"t":"m","q":"«Xamsa» asarining muallifi kim?","o":["Alisher Navoiy","Zahiriddin Muhammad Bobur","Abu Rayhon Beruniy","Mirzo Ulugʻbek"],"e":"Alisher Navoiy «Xamsa»ni 1483–1485-yillarda yozgan."},{"t":"m","q":"Boburiylar davlatiga kim asos solgan?","o":["Zahiriddin Muhammad Bobur","Amir Temur","Shohruh Mirzo","Husayn Boyqaro"],"e":"Bobur 1526-yilda Hindistonda Boburiylar davlatiga asos solgan."},{"t":"m","q":"Oʻzbekiston davlat bayrogʻida qaysi shakllar tasvirlangan?","o":["Yarim oy va 12 ta yulduz","Quyosh va burgut","Besh uchli yulduz","Yarim oy va 5 ta yulduz"],"e":"Bayroqdagi yarim oy va 12 ta yulduz mavjud."},{"t":"m","q":"Qadimgi Misrdagi mashhur piramidalar qaysi davlatda joylashgan?","o":["Misr","Hindiston","Eron","Meksika"],"e":"Gʻiza piramidalari Misrda, Qohira yaqinida."},{"t":"m","q":"Registon maydoni qaysi shaharda joylashgan?","o":["Samarqand","Buxoro","Xiva","Toshkent"],"e":"Registon Samarqandning mashhur meʼmoriy ansambli."},{"t":"m","q":"Mirzo Ulugʻbek rasadxonasi qaysi shaharda qurilgan?","o":["Samarqand","Buxoro","Xiva","Termiz"],"e":"Rasadxona XV asrda Samarqandda qurilgan."},{"t":"m","q":"«Tib qonunlari» asarining muallifi kim?","o":["Abu Ali ibn Sino","Muhammad al-Xorazmiy","Abu Rayhon Beruniy","Abu Nasr Farobiy"],"e":"«Tib qonunlari»ni Ibn Sino yozgan. U asrlar davomida tibbiyot darsligi boʻlgan."},{"t":"m","q":"Kolumb Amerika qirgʻoqlariga qaysi yilda yetib kelgan?","o":["1492-yil","1453-yil","1519-yil","1607-yil"],"e":"Xristofor Kolumb 1492-yilda Bagama orollariga yetib kelgan."},{"t":"m","q":"Buyuk Ipak yoʻli nimani bogʻlagan?","o":["Sharq va Gʻarb mamlakatlarini","Faqat Hindiston va Misrni","Shimoliy va Janubiy qutbni","Amerika va Yevropani"],"e":"Buyuk Ipak yoʻli Xitoydan Oʻrta yer dengizigacha savdo yoʻllari tarmogʻi boʻlgan."},{"t":"m","q":"Birinchi jahon urushi qaysi yilda boshlangan?","o":["1914-yil","1905-yil","1917-yil","1939-yil"],"e":"Birinchi jahon urushi 1914–1918-yillarda boʻlgan."},{"t":"m","q":"Ikkinchi jahon urushi qaysi yillarda boʻlgan?","o":["1939–1945","1914–1918","1941–1945","1936–1942"],"e":"Ikkinchi jahon urushi 1939-yil 1-sentabrda boshlanib, 1945-yilda tugagan."},{"t":"m","q":"Oʻzbekiston Respublikasi Konstitutsiyasi qachon qabul qilingan?","o":["1992-yil 8-dekabr","1991-yil 8-dekabr","1992-yil 1-sentabr","1993-yil 8-dekabr"],"e":"Konstitutsiya 1992-yil 8-dekabrda qabul qilingan, shu sana Konstitutsiya kuni."},{"t":"m","q":"Muhammad al-Xorazmiy qaysi fanning asoschilaridan biri hisoblanadi?","o":["Algebra","Tibbiyot","Kimyo","Astrofizika"],"e":"«Algebra» soʻzi al-Xorazmiyning «al-jabr» asaridan kelib chiqqan."},{"t":"m","q":"Jaloliddin Manguberdi kimlarga qarshi kurashgan?","o":["Moʻgʻul bosqinchilariga","Arab istilochilariga","Rim legionlariga","Sosoniylarga"],"e":"Jaloliddin Manguberdi XIII asrda Chingizxon boshchiligidagi moʻgʻullarga qarshi kurashgan."},{"t":"m","q":"Amir Temur davrida Temuriylar davlatining poytaxti qaysi shahar boʻlgan?","o":["Samarqand","Hirot","Buxoro","Urganch"],"e":"Samarqand Temuriylar davlatining poytaxti boʻlgan. Keyinroq Hirot ham yirik markaz boʻldi."},{"t":"m","q":"Fransuz burjua inqilobi qaysi yilda boshlangan?","o":["1789-yil","1776-yil","1812-yil","1848-yil"],"e":"Fransiyada inqilob 1789-yilda Bastiliya olinishi bilan boshlangan."},{"t":"m","q":"«Hindiston» asarining muallifi kim?","o":["Abu Rayhon Beruniy","Abu Ali ibn Sino","Ahmad al-Fargʻoniy","Mahmud Koshgʻariy"],"e":"Beruniy «Hindiston» asarida hind xalqining ilmi va madaniyatini yoritgan."},{"t":"m","q":"Somoniylar davlatining poytaxti qaysi shahar boʻlgan?","o":["Buxoro","Samarqand","Xiva","Termiz"],"e":"Somoniylar davlati poytaxti Buxoro boʻlgan (IX–X asrlar)."},{"t":"m","q":"Ahmad al-Fargʻoniy qaysi fan sohasida mashhur?","o":["Astronomiya","Tibbiyot","Adabiyot","Kimyo"],"e":"Ahmad al-Fargʻoniy buyuk astronom va matematik olim."},{"t":"m","q":"Spitamen kimga qarshi kurashgan?","o":["Aleksandr Makedonskiyga","Chingizxonga","Doro I ga","Arab xalifaligiga"],"e":"Spitamen Sugʻdiyonada Aleksandr Makedonskiy qoʻshiniga qarshi kurashgan."},{"t":"m","q":"AQSH Mustaqillik deklaratsiyasi qaysi yilda qabul qilingan?","o":["1776-yil","1789-yil","1812-yil","1865-yil"],"e":"Deklaratsiya 1776-yil 4-iyulda qabul qilingan."},{"t":"m","q":"Chingizxonning Movarounnahrga yurishi qaysi yillarda boʻlgan?","o":["1219–1221-yillar","1370–1405-yillar","1096–1099-yillar","1453–1455-yillar"],"e":"Moʻgʻullar bosqini 1219–1221-yillarda Movarounnahrni vayron qildi."},{"t":"m","q":"Qadimgi Yunonistonda Olimpiya oʻyinlari qayerda oʻtkazilgan?","o":["Olimpiya shahrida","Afinada","Spartada","Rimda"],"e":"Qadimgi Olimpiya oʻyinlari Olimpiya shahrida oʻtkazilgan."},{"t":"m","q":"Qadimgi Misr hukmdorlari qanday nom bilan atalgan?","o":["Fir’avn","Sulton","Imperator","Xon"],"e":"Qadimgi Misr hukmdorlari fir'avn deb atalgan."},{"t":"m","q":"Qadimgi Misrda qanday yozuv turi ishlatilgan?","o":["Ierogliflar","Kirill yozuvi","Lotin yozuvi","Runik yozuv"],"e":"Misrliklar ierogliflar bilan yozgan."},{"t":"m","q":"SSSR qaysi yilda tarqalgan?","o":["1991-yil","1985-yil","1989-yil","1993-yil"],"e":"SSSR 1991-yil dekabrida rasman tarqalgan."},{"t":"m","q":"Turkiston general-gubernatorligi qaysi yilda tashkil etilgan?","o":["1867-yil","1853-yil","1873-yil","1917-yil"],"e":"Turkiston general-gubernatorligi Rossiya imperiyasi tomonidan 1867-yilda tuzilgan."},{"t":"m","q":"Amir Temur Ankara jangida (1402) qaysi sultonni magʻlub etgan?","o":["Boyazid I (Yildirim)","Salohiddin Ayyubiy","Mehmed II","Sulaymon I"],"e":"1402-yil Ankara jangida Temur Usmonli sultoni Boyazid I ni magʻlub etgan."},{"t":"m","q":"«Padarkush» dramasining muallifi kim?","o":["Mahmudxoʻja Behbudiy","Abdulla Qodiriy","Choʻlpon","Fitrat"],"e":"«Padarkush» 1911-yilda yozilgan, jadid dramaturgiyasining ilk namunasi."},{"t":"m","q":"Mirzo Ulugʻbekning mashhur astronomik asari qaysi?","o":["«Ziji Koʻragoniy»","«Qonuni Masʼudiy»","«Devonu lugʻotit turk»","«Boburnoma»"],"e":"«Ziji Koʻragoniy» yulduzlar jadvali Ulugʻbek rasadxonasida yaratilgan."},{"t":"m","q":"Shohruh Mirzo qaysi shaharni davlat poytaxtiga aylantirgan?","o":["Hirotni","Buxoroni","Xivani","Urganchni"],"e":"Shohruh Mirzo davrida Hirot Temuriylar davlatining poytaxti boʻldi."},{"t":"m","q":"Berlin devori qaysi yilda qulagan?","o":["1989-yil","1961-yil","1975-yil","1991-yil"],"e":"Berlin devori 1989-yil 9-noyabrda ochilgan."},{"t":"m","q":"Vasko da Gama Hindistonga dengiz yoʻli bilan qaysi yilda yetib borgan?","o":["1498-yil","1492-yil","1519-yil","1453-yil"],"e":"Vasko da Gama 1498-yilda Kalikutga yetib borgan."},{"t":"m","q":"Napoleon yakuniy magʻlubiyatga uchragan jang qaysi?","o":["Vaterloo jangi","Borodino jangi","Ostyerlits jangi","Leyptsig jangi"],"e":"Napoleon 1815-yilda Vaterloo jangida yakuniy magʻlub boʻldi."},{"t":"m","q":"Qoʻqon xonligi qaysi yilda tugatilgan?","o":["1876-yil","1867-yil","1868-yil","1917-yil"],"e":"Qoʻqon xonligi 1876-yilda Rossiya imperiyasi tomonidan tugatilgan."},{"t":"m","q":"Buxoro amirligini qaysi sulola boshqargan?","o":["Mangʻitlar","Shayboniylar","Temuriylar","Somoniylar"],"e":"Buxoro amirligida mangʻitlar sulolasi hukmronlik qilgan."},{"t":"m","q":"Muhammad Shayboniyxon qaysi sulolaga asos solgan?","o":["Shayboniylar","Ashtarxoniylar","Mangʻitlar","Qoraxoniylar"],"e":"Shayboniylar sulolasi XVI asr boshida Movarounnahrda hokimiyatni qoʻlga oldi."},{"t":"m","q":"Bobur 1526-yilda qaysi jangda Hindistonda hal qiluvchi gʻalaba qozongan?","o":["Panipat jangi","Terek jangi","Kondurcha jangi","Dandanakan jangi"],"e":"Panipat jangida Bobur Ibrohim Lodiy qoʻshinini magʻlub etgan."},{"t":"m","q":"Rim imperiyasi qaysi yilda Gʻarbiy va Sharqiy qismlarga boʻlingan?","o":["395-yil","476-yil","27-yil (m.a.)","1453-yil"],"e":"395-yilda Rim imperiyasi Gʻarbiy va Sharqiy (Vizantiya) qismlarga boʻlingan."},{"t":"m","q":"Xiva xonligi Rossiya vassaliga aylangan yil qaysi?","o":["1873-yil","1867-yil","1876-yil","1917-yil"],"e":"1873-yilgi tinchlik shartnomasidan soʻng Xiva xonligi Rossiyaga vassal boʻlib qoldi."},{"t":"m","q":"Ahmad Yassaviy maqbarasi (Turkiston shahri) kimning buyrugʻi bilan qurilgan?","o":["Amir Temur","Shohruh Mirzo","Ulugʻbek","Husayn Boyqaro"],"e":"Maqbarani Amir Temur buyrugʻi bilan qurishgan (XIV asr oxiri)."},{"t":"m","q":"Germaniya SSSRga hujumni qaysi sanada boshlagan?","o":["1941-yil 22-iyun","1939-yil 1-sentabr","1942-yil 9-may","1944-yil 6-iyun"],"e":"Hujum 1941-yil 22-iyunda boshlangan."},{"t":"m","q":"«Sovuq urush» davrida asosiy raqib tomonlar qaysilar?","o":["AQSH va SSSR (ularning bloklari)","Angliya va Fransiya","Xitoy va Yaponiya","Germaniya va Italiya"],"e":"Sovuq urush AQSH va SSSR oʻrtasidagi siyosiy-harbiy raqobat edi."},{"t":"m","q":"Martin Lyuter 95 tezisini qaysi yilda eʼlon qilgan?","o":["1517-yil","1492-yil","1555-yil","1648-yil"],"e":"1517-yildan Yevropada Reformatsiya boshlangan."},{"t":"m","q":"Yuliy Sezar qaysi yilda oʻldirilgan?","o":["Miloddan avvalgi 44-yil","Miloddan avvalgi 27-yil","Milodiy 14-yil","Miloddan avvalgi 100-yil"],"e":"Sezar miloddan avvalgi 44-yil 15-martda oʻldirilgan."},{"t":"m","q":"Kushon podsholigining eng mashhur hukmdori kim?","o":["Kanishka","Doro I","Ashoka","Kir II"],"e":"Kanishka kushonlar davlatining eng kuchli hukmdori boʻlgan."},{"t":"m","q":"Aleksandr Makedonskiy Sugʻdiyonani qaysi yillarda bosib olgan?","o":["Miloddan avvalgi 329–327","Miloddan avvalgi 480–479","Milodiy 100–120","Miloddan avvalgi 100–90"],"e":"Sugʻdiyona uchun urush miloddan avvalgi 329–327-yillarda boʻlgan."},{"t":"m","q":"Mahmud Koshgʻariyning «Devonu lugʻotit turk» asari nima haqida?","o":["Turkiy tillar lugʻati va xalq ogʻzaki ijodi","Astronomiya jadvallari","Tibbiyot qonunlari","Hindiston tarixi"],"e":"Asar XI asrda yozilgan turkiy tillar izohli lugʻati."},{"t":"m","q":"Mirzo Ulugʻbek qaysi yilda oʻldirilgan?","o":["1449-yil","1394-yil","1405-yil","1500-yil"],"e":"Ulugʻbek 1449-yilda halok boʻlgan."},{"t":"m","q":"«Boburnoma» asari qaysi tilda yozilgan?","o":["Chigʻatoy turkiysi (eski oʻzbek tili)","Arab tili","Fors-tojik tili","Lotin tili"],"e":"Bobur «Boburnoma»ni turkiy (chigʻatoy) tilida yozgan."},{"t":"m","q":"Napoleon Bonapart qaysi yilda imperator deb eʼlon qilingan?","o":["1804-yil","1789-yil","1799-yil","1815-yil"],"e":"Napoleon 1804-yilda Fransiya imperatori boʻlgan."},{"t":"m","q":"AQShdagi 1861–1865-yillar fuqarolar urushining asosiy sababi nima?","o":["Qullik masalasi va shimol-janub qarama-qarshiligi","Soliq stavkalari","Chegara urushi","Diniy ixtilof"],"e":"Urush qullikni saqlash yoki bekor qilish masalasi atrofida boʻlgan."},{"t":"m","q":"Rossiyada bolsheviklar hokimiyatni qaysi yilda egallagan?","o":["1917-yil (oktyabr)","1905-yil","1914-yil","1921-yil"],"e":"1917-yil oktyabrida bolsheviklar hokimiyatni qoʻlga oldi."},{"t":"m","q":"Turkiston (Qoʻqon) muxtoriyati qaysi yilda eʼlon qilingan?","o":["1917-yil","1916-yil","1918-yil","1920-yil"],"e":"Turkiston muxtoriyati 1917-yil oxirida Qoʻqonda eʼlon qilingan."},{"t":"m","q":"Oʻzbekiston Respublikasi Davlat madhiyasining soʻzlari muallifi kim?","o":["Abdulla Oripov","Erkin Vohidov","Hamid Olimjon","Gʻafur Gʻulom"],"e":"Madhiya soʻzlarini Abdulla Oripov yozgan, musiqasi Mutal Burhonovniki."},{"t":"m","q":"Oʻzbekiston BMTga qaysi yilda aʼzo boʻlgan?","o":["1992-yil","1991-yil","1995-yil","1989-yil"],"e":"Oʻzbekiston 1992-yil 2-martda BMTga aʼzo boʻlgan."},{"t":"m","q":"Milliy valyuta — soʻm muomalaga qaysi yilda kiritilgan?","o":["1994-yil","1991-yil","1996-yil","1999-yil"],"e":"Soʻm 1994-yil 1-iyuldan muomalaga kiritilgan."},{"t":"m","q":"Usmonlilar Konstantinopolni qaysi yilda egallagan?","o":["1453-yil","1389-yil","1492-yil","1526-yil"],"e":"1453-yilda Mehmed II Konstantinopolni egallab, Vizantiya imperiyasini tugatdi."},{"t":"m","q":"Versal tinchlik shartnomasi qaysi yilda imzolangan?","o":["1919-yil","1914-yil","1939-yil","1945-yil"],"e":"Versal shartnomasi Birinchi jahon urushini rasman yakunlagan."},{"t":"m","q":"Sanoat inqilobi qaysi asrda va qaysi mamlakatda boshlangan?","o":["XVIII asrda Angliyada","XVI asrda Fransiyada","XX asrda AQSHda","XIV asrda Italiyada"],"e":"Sanoat inqilobi XVIII asrda Angliyada boshlangan."},{"t":"m","q":"Abbosiylar xalifaligining poytaxti qaysi shahar boʻlgan?","o":["Bagʻdod","Damashq","Qohira","Madina"],"e":"Abbosiylar Bagʻdodni poytaxt qilgan."},{"t":"m","q":"Qutayba ibn Muslimning Movarounnahrga yurishlari qaysi asrda boʻlgan?","o":["VIII asrda","IV asrda","XII asrda","XV asrda"],"e":"Arablarning Movarounnahrni zabt etishi VIII asr boshiga toʻgʻri keladi."},{"t":"m","q":"BMT «Inson huquqlari umumjahon deklaratsiyasi»ni qaysi yilda qabul qilgan?","o":["1948-yil","1945-yil","1966-yil","1991-yil"],"e":"Deklaratsiya 1948-yil 10-dekabrda qabul qilingan."},{"t":"m","q":"Magna Karta qaysi yilda va qaysi mamlakatda imzolangan?","o":["1215-yilda Angliyada","1492-yilda Ispaniyada","1789-yilda Fransiyada","1776-yilda AQSHda"],"e":"Magna Karta qirol hokimiyatini cheklagan hujjat boʻlgan."},{"t":"m","q":"«Avesto» qaysi dinning muqaddas kitobi?","o":["Zardushtiylik","Buddaviylik","Xristianlik","Islom"],"e":"Avesto zardushtiylikning muqaddas kitobi."},{"t":"m","q":"Alisher Navoiy qaysi shaharda yashab, davlat ishlarida ishtirok etgan?","o":["Hirotda","Samarqandda","Buxoroda","Xivada"],"e":"Navoiy Temuriy Husayn Boyqaro saroyida Hirotda faoliyat yuritgan."}]},"py":{"items":[{"t":"m","q":"Ekranga matn chiqarish uchun qaysi funksiya ishlatiladi?","o":["print()","echo()","write()","show()"],"e":"Python’da chiqarish funksiyasi print()."},{"t":"m","q":"Python’da izoh (komment) qaysi belgi bilan boshlanadi?","o":["#","//","--","/*"],"e":"Bir qatorli izoh # belgisi bilan yoziladi."},{"t":"m","q":"Funksiya yaratish uchun qaysi kalit soʻz ishlatiladi?","o":["def","func","function","define"],"e":"Funksiya def kalit soʻzi bilan eʼlon qilinadi."},{"t":"m","q":"Roʻyxat oxiriga element qoʻshish uchun qaysi metod ishlatiladi?","o":["append()","add()","push()","insert_end()"],"e":"append() elementni roʻyxat oxiriga qoʻshadi."},{"t":"m","q":"Natija qanday boʻladi?","o":["5","4","6","salom"],"e":"len() satrdagi belgilar sonini qaytaradi: s-a-l-o-m, ya’ni 5 ta.","code":"print(len(\"salom\"))"},{"t":"m","q":"Natija qanday boʻladi?","o":["<class 'int'>","<class 'str'>","<class 'float'>","5"],"e":"5 butun son, shuning uchun turi int.","code":"print(type(5))"},{"t":"m","q":"Natija qanday boʻladi?","o":["8","6","5","9"],"e":"** darajaga oshirish: 2 ning 3-darajasi 8.","code":"print(2 ** 3)"},{"t":"m","q":"Natija qanday boʻladi?","o":["1","0","3","3.33"],"e":"% bu boʻlishdan qolgan qoldiq: 10 ni 3 ga boʻlsak, qoldiq 1.","code":"print(10 % 3)"},{"t":"m","q":"Natija qanday boʻladi?","o":["3","3.5","4","2"],"e":"// butun boʻlish amali: 7 // 2 = 3.","code":"print(7 // 2)"},{"t":"m","q":"Natija qanday boʻladi?","o":["ABC","abc","Abc","Xato"],"e":"upper() satrni bosh harflarga aylantiradi.","code":"print(\"abc\".upper())"},{"t":"m","q":"Foydalanuvchidan klaviaturadan maʼlumot olish uchun qaysi funksiya ishlatiladi?","o":["input()","get()","scan()","read_key()"],"e":"input() foydalanuvchi kiritgan matnni satr sifatida qaytaradi."},{"t":"m","q":"Python dasturlari fayli odatda qaysi kengaytmaga ega?","o":[".py",".pt",".python",".pyt"],"e":"Python fayllari .py kengaytmasi bilan saqlanadi."},{"t":"m","q":"Natija qanday boʻladi?","o":["7","4","3","Xato"],"e":"x += 3 yozuvi x = x + 3 bilan bir xil: 4 + 3 = 7.","code":"x = 4\nx += 3\nprint(x)"},{"t":"m","q":"Natija qanday boʻladi?","o":["Salom dunyo","Salomdunyo","Salom + dunyo","Xato"],"e":"+ satrlarni ulaydi, oraliqdagi probel ham qoʻshiladi.","code":"print(\"Salom\" + \" \" + \"dunyo\")"},{"t":"m","q":"Natija qanday boʻladi?","o":["<class 'float'>","<class 'int'>","<class 'str'>","<class 'bool'>"],"e":"3.14 kasr son, uning turi float.","code":"print(type(3.14))"},{"t":"m","q":"Natija qanday boʻladi?","o":["3","1","2","Xato"],"e":"-1 indeks roʻyxatning oxirgi elementini bildiradi.","code":"x = [1, 2, 3]\nprint(x[-1])"},{"t":"m","q":"Natija qanday boʻladi?","o":["False","True","0","None"],"e":"0 soni mantiqiy qiymatda False hisoblanadi.","code":"print(bool(0))"},{"t":"m","q":"Quyidagilardan qaysi biri lugʻat (dict) hisoblanadi?","o":["{\"a\": 1}","[\"a\", 1]","(\"a\", 1)","{\"a\", 1}"],"e":"Lugʻat kalit: qiymat juftliklaridan iborat va jingalak qavs bilan yoziladi. {\"a\", 1} esa toʻplam (set)."},{"t":"m","q":"Natija qanday boʻladi?","o":["53","8","a + b","Xato"],"e":"Ikkala qiymat ham satr, shuning uchun + ularni ulaydi: \"53\".","code":"a = \"5\"\nb = \"3\"\nprint(a + b)"},{"t":"m","q":"Qaysi natija chiqadi?","o":["0, 1, 2 (har biri yangi qatorda)","1, 2, 3","0, 1, 2, 3","1, 2"],"e":"range(3) 0 dan boshlab 3 ta son beradi: 0, 1, 2.","code":"for i in range(3):\n    print(i)"},{"t":"m","q":"Bu kod ishga tushirilsa nima boʻladi?","o":["TypeError xatosi","t = (9, 2, 3) boʻladi","t oʻzgarmaydi, xato ham yoʻq","SyntaxError xatosi"],"e":"Kortej (tuple) oʻzgartirilmaydigan tur, elementga qiymat berib boʻlmaydi.","code":"t = (1, 2, 3)\nt[0] = 9"},{"t":"m","q":"Natija qanday boʻladi?","o":["[2, 3, 4]","[1, 2, 3, 4]","[2, 3, 4, 5]","[1, 2, 3]"],"e":"Kesim [1:4] indeks 1 dan 3 gacha boʻlgan elementlarni oladi.","code":"a = [1, 2, 3, 4, 5]\nprint(a[1:4])"},{"t":"m","q":"Natija qanday boʻladi?","o":["Salom, Ali!","Salom, {name}!","Salom, name!","Xato"],"e":"f-satrda {name} oʻrniga oʻzgaruvchi qiymati qoʻyiladi.","code":"name = \"Ali\"\nprint(f\"Salom, {name}!\")"},{"t":"m","q":"Natija qanday boʻladi?","o":["B","A","C","Hech narsa chiqmaydi"],"e":"7 > 10 emas, lekin 7 > 5, shuning uchun elif shoxi bajariladi.","code":"x = 7\nif x > 10:\n    print(\"A\")\nelif x > 5:\n    print(\"B\")\nelse:\n    print(\"C\")"},{"t":"m","q":"Natija qanday boʻladi?","o":["3","2","4","0"],"e":"Sikl i 3 boʻlguncha davom etadi, soʻng 3 chop etiladi.","code":"i = 0\nwhile i < 3:\n    i += 1\nprint(i)"},{"t":"m","q":"Natija qanday boʻladi?","o":["True","False","3","Xato"],"e":"in operatori element roʻyxatda bor-yoʻqligini tekshiradi.","code":"print(3 in [1, 2, 3])"},{"t":"m","q":"Natija qanday boʻladi?","o":["[1, 4, 7]","[1, 3, 5, 7, 9]","[1, 2, 3]","[4, 7, 10]"],"e":"range(1, 10, 3) 1 dan 10 gacha 3 qadam bilan: 1, 4, 7.","code":"print(list(range(1, 10, 3)))"},{"t":"m","q":"Natija qanday boʻladi?","o":["51","6","5 + 1","Xato"],"e":"str(5) satr, + esa satrlarni ulaydi.","code":"print(str(5) + \"1\")"},{"t":"m","q":"Natija qanday boʻladi?","o":["3","1","[1, 2]","[3]"],"e":"pop() oxirgi elementni olib tashlaydi va qaytaradi.","code":"a = [1, 2, 3]\nprint(a.pop())"},{"t":"m","q":"Natija qanday boʻladi?","o":["True","False","5","int"],"e":"isinstance() qiymat berilgan turga tegishliligini tekshiradi.","code":"print(isinstance(5, int))"},{"t":"m","q":"Natija qanday boʻladi?","o":["[0, 2, 4, 6]","[0, 1, 2, 3]","[2, 4, 6, 8]","[1, 2, 3, 4]"],"e":"Roʻyxat generatori range(4) dagi har bir sonni 2 ga koʻpaytiradi.","code":"print([x * 2 for x in range(4)])"},{"t":"m","q":"Natija qanday boʻladi?","o":["3","2","1","Xato"],"e":"f(1) = 2, keyin f(2) = 3.","code":"f = lambda x: x + 1\nprint(f(f(1)))"},{"t":"m","q":"Natija qanday boʻladi?","o":["6","5","9","3"],"e":"b berilmagan, shuning uchun standart qiymat 2 olinadi: 3 * 2.","code":"def g(a, b=2):\n    return a * b\nprint(g(3))"},{"t":"m","q":"Natija qanday boʻladi?","o":["10","5","None","Xato"],"e":"Funksiya ichidagi x lokal oʻzgaruvchi, tashqi x ga taʼsir qilmaydi.","code":"x = 10\ndef h():\n    x = 5\n    return x\nh()\nprint(x)"},{"t":"m","q":"Natija qanday boʻladi?","o":["[3, 2, 1]","[1, 2, 3]","[3, 1, 2]","Xato"],"e":"reverse=True saralashni kamayish tartibida bajaradi.","code":"print(sorted([3, 1, 2], reverse=True))"},{"t":"m","q":"Natija qanday boʻladi?","o":["0","None","Xato","b"],"e":"get() kalit topilmasa, ikkinchi argumentni qaytaradi.","code":"d = {\"a\": 1}\nprint(d.get(\"b\", 0))"},{"t":"m","q":"Natija qanday boʻladi?","o":["nohtyp","python","Python","Xato"],"e":"[::-1] satrni teskari tartibda beradi.","code":"print(\"python\"[::-1])"},{"t":"m","q":"Natija qanday boʻladi?","o":["Avval \"xato\", keyin \"tamom\" chiqadi","Faqat \"xato\" chiqadi","Faqat \"tamom\" chiqadi","ZeroDivisionError bilan dastur toʻxtaydi"],"e":"Xato except blokida ushlanadi, finally esa har doim bajariladi.","code":"try:\n    print(1 / 0)\nexcept ZeroDivisionError:\n    print(\"xato\")\nfinally:\n    print(\"tamom\")"},{"t":"m","q":"Natija qanday boʻladi?","o":["[1, 2, 3]","[1, 2]","[3]","Xato"],"e":"b = a nusxa emas, bir xil roʻyxatga ikkinchi ishora. b oʻzgarsa, a ham oʻzgaradi.","code":"a = [1, 2]\nb = a\nb.append(3)\nprint(a)"},{"t":"m","q":"Natija qanday boʻladi?","o":["[(1, 'a'), (2, 'b')]","[1, 2, 'a', 'b']","[(1, 2), ('a', 'b')]","Xato"],"e":"zip() elementlarni juftlab birlashtiradi.","code":"print(list(zip([1, 2], [\"a\", \"b\"])))"},{"t":"m","q":"Natija qanday boʻladi?","o":["3","1","(1, 2, 3)","Xato"],"e":"*args barcha pozitsion argumentlarni kortej qilib yigʻadi.","code":"def f(*args):\n    return len(args)\nprint(f(1, 2, 3))"},{"t":"m","q":"Natija qanday boʻladi?","o":["{2, 3}","{1, 2, 3, 4}","{1, 4}","[2, 3]"],"e":"& toʻplamlarning kesishmasini beradi.","code":"print({1, 2, 3} & {2, 3, 4})"},{"t":"m","q":"Natija qanday boʻladi?","o":["True False","True True","False False","False True"],"e":"== qiymatlarni, is esa obyekt oʻzini solishtiradi. Ikkita alohida roʻyxat teng, lekin bir obyekt emas.","code":"print([1, 2, 3] == [1, 2, 3], [1, 2, 3] is [1, 2, 3])"},{"t":"m","q":"Natija qanday boʻladi?","o":["0 a, keyin 1 b (ikki qatorda)","a 0, keyin b 1","1 a, keyin 2 b","(0, 'a'), (1, 'b')"],"e":"enumerate() indeks va elementni birga beradi, indeks 0 dan boshlanadi.","code":"for i, ch in enumerate(\"ab\"):\n    print(i, ch)"},{"t":"m","q":"Natija qanday boʻladi?","o":["3.0","3","6","1.5"],"e":"sum([1, 2, 3]) = 6, / esa har doim float beradi: 6 / 2 = 3.0.","code":"print(sum([1, 2, 3]) / 2)"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["10"],"e":"1 + 2 + 3 + 4 = 10.","code":"print(sum([1, 2, 3, 4]))"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["16"],"e":"x: 5 → 8 → 16.","code":"x = 5\nx += 3\nx *= 2\nprint(x)"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["yth"],"e":"\"Python\"[1:4] 1, 2, 3-indekslardagi belgilar: y, t, h.","code":"print(\"Python\"[1:4])"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["9"],"e":"[1, 2, 3] * 3 roʻyxatni uch marta takrorlaydi, uzunligi 9.","code":"print(len([1, 2, 3] * 3))"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["10"],"e":"range(1, 5) = 1, 2, 3, 4. Yigʻindi 10.","code":"s = 0\nfor i in range(1, 5):\n    s += i\nprint(s)"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["4"],"e":"10 // 3 = 3, 10 % 3 = 1. 3 + 1 = 4.","code":"print(10 // 3 + 10 % 3)"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["1"],"e":"sort() dan keyin a = [1, 2, 3], a[0] = 1.","code":"a = [3, 1, 2]\na.sort()\nprint(a[0])"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["ababab"],"e":"Satrni 3 ga koʻpaytirsak, u 3 marta takrorlanadi.","code":"print(\"ab\" * 3)"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["17"],"e":"f(4) = 4 * 4 + 1 = 17.","code":"def f(n):\n    return n * n + 1\nprint(f(4))"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["cherry"],"e":"max() satrlarni alifbo tartibida solishtiradi, eng kattasi \"cherry\".","code":"print(max(\"apple\", \"banana\", \"cherry\"))"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["4"],"e":"d[\"b\"] = 2, len(d) = 2. Yigʻindi 4.","code":"d = {\"a\": 1, \"b\": 2}\nprint(d[\"b\"] + len(d))"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["12"],"e":"x: 0 → 4 → 8 → 12. 12 < 10 emas, sikl tugaydi.","code":"x = 0\nwhile x < 10:\n    x += 4\nprint(x)"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["12.5"],"e":"int(\"12\") = 12, float(\"0.5\") = 0.5. Yigʻindi 12.5.","code":"print(int(\"12\") + float(\"0.5\"))"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["10"],"e":"Python round() yarimlarni juft songa yaxlitlaydi: round(7.5) = 8, round(2.5) = 2.","code":"print(round(7.5) + round(2.5))"},{"t":"x","q":"Dastur ekranga nima chiqaradi? (True yoki False)","ans":["True"],"e":"Boʻsh roʻyxat ham, boʻsh satr ham False. False == False — True.","code":"print(bool([]) == bool(\"\"))"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["[2, 5, 8]","[2,5,8]"],"e":"range(2, 10, 3): 2, 5, 8.","code":"print(list(range(2, 10, 3)))"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["c"],"e":"split() dan keyin [\"a\", \"b\", \"c\"], [-1] oxirgisi.","code":"print(\"a,b,c\".split(\",\")[-1])"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["5"],"e":"t[1] = 2, t[-1] = 3. Yigʻindi 5.","code":"t = (1, 2, 3)\nprint(t[1] + t[-1])"},{"t":"x","q":"Dastur ekranga nima chiqaradi? (True yoki False)","ans":["True"],"e":"5 > 3 and 2 > 4 → False, not False → True.","code":"print(not (5 > 3 and 2 > 4))"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["14"],"e":"0 + 1 + 4 + 9 = 14.","code":"print(sum(i * i for i in range(4)))"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["9"],"e":"b berilmagani uchun 2 olinadi: 3 ** 2 = 9.","code":"def g(a, b=2):\n    return a ** b\nprint(g(3))"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["2"],"e":"\"salom dunyo\" da \"o\" ikki marta uchraydi.","code":"s = \"salom dunyo\"\nprint(s.count(\"o\"))"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["[2, 3, 4]","[2,3,4]"],"e":"x[1:4] 1, 2, 3-indekslardagi elementlar.","code":"x = [1, 2, 3, 4, 5]\nprint(x[1:4])"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["23"],"e":"abs(-7) = 7, pow(2, 4) = 16. 7 + 16 = 23.","code":"print(abs(-7) + pow(2, 4))"},{"t":"x","q":"Dastur ekranga nima chiqaradi?","ans":["3"],"e":"set takrorlanuvchi elementlarni oʻchiradi: {1, 2, 3}.","code":"print(len(set([1, 2, 2, 3, 3, 3])))"}]},"mat":{"items":[{"t":"m","q":"12 × 8 nechaga teng?","o":["96","86","108","98"],"e":"12 × 8 = 96."},{"t":"m","q":"Uchburchak ichki burchaklarining yigʻindisi nechaga teng?","o":["180°","90°","270°","360°"],"e":"Har qanday uchburchakda ichki burchaklar yigʻindisi 180°."},{"t":"m","q":"200 ning 15 foizi nechaga teng?","o":["30","15","20","35"],"e":"200 × 0,15 = 30."},{"t":"m","q":"2x + 6 = 14 tenglamada x nechaga teng?","o":["4","3","5","10"],"e":"2x = 8, demak x = 4."},{"t":"m","q":"√144 nechaga teng?","o":["12","10","11","14"],"e":"12 · 12 = 144."},{"t":"m","q":"0,25 oddiy kasr koʻrinishida qanday yoziladi?","o":["1/4","1/2","1/5","2/5"],"e":"0,25 = 25/100 = 1/4."},{"t":"m","q":"Qirrasi 3 ga teng kubning hajmi nechaga teng?","o":["27","9","18","36"],"e":"V = a³ = 3³ = 27."},{"t":"m","q":"Radiusi r boʻlgan aylananing uzunligi formulasi qaysi?","o":["2πr","πr²","πr","4πr²"],"e":"Aylana uzunligi C = 2πr."},{"t":"m","q":"7 × 9 nechaga teng?","o":["63","56","72","54"],"e":"7 × 9 = 63."},{"t":"m","q":"Tomoni 5 ga teng kvadratning perimetri nechaga teng?","o":["20","25","10","15"],"e":"P = 4a = 4 · 5 = 20."},{"t":"m","q":"1/2 + 1/4 nechaga teng?","o":["3/4","2/6","1/6","2/4"],"e":"1/2 = 2/4, 2/4 + 1/4 = 3/4."},{"t":"m","q":"−3 + 8 nechaga teng?","o":["5","−5","11","−11"],"e":"8 dan 3 ni ayirsak, 5 hosil boʻladi."},{"t":"m","q":"15 + 27 : 3 ifodaning qiymati nechaga teng?","o":["24","14","42","6"],"e":"Avval boʻlish: 27 : 3 = 9, soʻng 15 + 9 = 24."},{"t":"m","q":"Tomonlari 6 va 4 boʻlgan toʻgʻri toʻrtburchakning yuzi nechaga teng?","o":["24","10","20","12"],"e":"S = a · b = 6 · 4 = 24."},{"t":"m","q":"100 ning 10 foizi nechaga teng?","o":["10","1","100","20"],"e":"100 × 0,1 = 10."},{"t":"m","q":"x² − 5x + 6 = 0 tenglamaning ildizlari qaysilar?","o":["2 va 3","1 va 6","−2 va −3","5 va 6"],"e":"Tenglama (x − 2)(x − 3) = 0 koʻrinishida yoziladi, ildizlari 2 va 3."},{"t":"m","q":"Katetlari 3 va 4 boʻlgan toʻgʻri burchakli uchburchakning gipotenuzasi nechaga teng?","o":["5","6","7","12"],"e":"Pifagor teoremasi: √(3² + 4²) = √25 = 5."},{"t":"m","q":"Radiusi 3 boʻlgan doiraning yuzi nechaga teng?","o":["9π","6π","3π","18π"],"e":"S = πr² = π · 3² = 9π."},{"t":"m","q":"Arifmetik progressiya 2, 5, 8, … ning 10-hadi nechaga teng?","o":["29","27","32","30"],"e":"a₁₀ = a₁ + 9d = 2 + 9 · 3 = 29."},{"t":"m","q":"sin 30° nechaga teng?","o":["1/2","√3/2","1","√2/2"],"e":"sin 30° = 1/2 (jadval qiymati)."},{"t":"m","q":"5! (5 faktorial) nechaga teng?","o":["120","25","60","720"],"e":"5! = 5 · 4 · 3 · 2 · 1 = 120."},{"t":"m","q":"(a + b)² ifoda qaysi formulaga teng?","o":["a² + 2ab + b²","a² + b²","a² − 2ab + b²","2a + 2b"],"e":"Qisqa koʻpaytirish formulasi: (a + b)² = a² + 2ab + b²."},{"t":"m","q":"|−7| + |3| nechaga teng?","o":["10","4","−4","−10"],"e":"Modul manfiy sonni musbat qiladi: 7 + 3 = 10."},{"t":"m","q":"12 va 18 sonlarining oʻrta arifmetigi nechaga teng?","o":["15","14","16","30"],"e":"(12 + 18) / 2 = 15."},{"t":"m","q":"2⁵ nechaga teng?","o":["32","10","25","16"],"e":"2 · 2 · 2 · 2 · 2 = 32."},{"t":"m","q":"3/5 kasrni foizda yozing.","o":["60 %","35 %","53 %","80 %"],"e":"3/5 = 0,6 = 60 %."},{"t":"m","q":"Asosi 10, balandligi 6 boʻlgan uchburchakning yuzi nechaga teng?","o":["30","60","16","36"],"e":"S = ½ · a · h = ½ · 10 · 6 = 30."},{"t":"m","q":"Teng yonli uchburchak asosidagi burchak 50° boʻlsa, uchidagi burchak necha gradus?","o":["80°","50°","100°","130°"],"e":"180° − 2 · 50° = 80°."},{"t":"m","q":"lg 1000 nechaga teng?","o":["3","2","10","100"],"e":"10³ = 1000, demak lg 1000 = 3."},{"t":"m","q":"y = 2x + 3 funksiyada x = 4 boʻlsa, y nechaga teng?","o":["11","9","8","14"],"e":"y = 2 · 4 + 3 = 11."},{"t":"m","q":"log₂ 8 + log₃ 9 nechaga teng?","o":["5","4","6","7"],"e":"log₂ 8 = 3, log₃ 9 = 2. Yigʻindi 5."},{"t":"m","q":"Geometrik progressiyada b₁ = 2, q = 3. b₄ nechaga teng?","o":["54","18","162","24"],"e":"b₄ = b₁ · q³ = 2 · 27 = 54."},{"t":"m","q":"tg 45° + ctg 45° nechaga teng?","o":["2","1","0","√2"],"e":"tg 45° = 1 va ctg 45° = 1."},{"t":"m","q":"5 ta elementdan 2 tasini tanlash usullari soni (C₅²) nechaga teng?","o":["10","20","5","25"],"e":"C(5, 2) = 5 · 4 / 2 = 10."},{"t":"m","q":"x² + 4x + 4 = 0 tenglama nechta haqiqiy ildizga ega?","o":["1 ta (karrali)","2 ta turli","Haqiqiy ildizi yoʻq","3 ta"],"e":"D = 16 − 16 = 0, tenglama (x + 2)² = 0, ildiz x = −2."},{"t":"m","q":"f(x) = x³ funksiyaning hosilasi qaysi?","o":["3x²","x²","3x","x⁴ / 4"],"e":"(xⁿ)′ = n · xⁿ⁻¹, shuning uchun (x³)′ = 3x²."},{"t":"m","q":"∫ 2x dx integral nechaga teng?","o":["x² + C","2x² + C","2 + C","x + C"],"e":"2x ning boshlangʻich funksiyasi x² + C."},{"t":"m","q":"Radiusi r, balandligi h boʻlgan silindrning hajmi formulasi qaysi?","o":["πr²h","2πrh","⅓πr²h","πrh"],"e":"Silindr hajmi: asos yuzi (πr²) ni balandlikka koʻpaytirish."},{"t":"m","q":"Muntazam oltiburchakning bitta ichki burchagi necha gradus?","o":["120°","108°","135°","60°"],"e":"(6 − 2) · 180° / 6 = 120°."},{"t":"m","q":"Sonning 20 foizi 30 ga teng. Shu son nechaga teng?","o":["150","6","60","200"],"e":"30 / 0,2 = 150."},{"t":"m","q":"Arifmetik progressiyada a₅ = 17, d = 3. a₁ nechaga teng?","o":["5","2","8","14"],"e":"a₁ = a₅ − 4d = 17 − 12 = 5."},{"t":"m","q":"Ikkita oddiy zar tashlanganda ochkolar yigʻindisi 7 boʻlish ehtimoli qancha?","o":["1/6","1/12","1/36","7/36"],"e":"36 ta natijadan 6 tasida yigʻindi 7: 6/36 = 1/6."},{"t":"m","q":"x + 1/x = 3 boʻlsa, x² + 1/x² nechaga teng?","o":["7","9","5","6"],"e":"(x + 1/x)² = x² + 2 + 1/x², demak x² + 1/x² = 9 − 2 = 7."},{"t":"m","q":"f(x) = 2x² boʻlsa, f′(3) nechaga teng?","o":["12","6","18","36"],"e":"f′(x) = 4x, f′(3) = 12."},{"t":"m","q":"Radiusi 3 boʻlgan sferaning hajmi nechaga teng?","o":["36π","12π","27π","108π"],"e":"V = 4/3 · π · r³ = 4/3 · π · 27 = 36π."},{"t":"x","q":"x² − 7x + 10 = 0 tenglama ildizlari kvadratlarining yigʻindisi nechaga teng?","ans":["29"],"e":"Ildizlar 2 va 5. 4 + 25 = 29."},{"t":"x","q":"2ˣ = 64 tenglamada x nechaga teng?","ans":["6"],"e":"64 = 2⁶, demak x = 6."},{"t":"x","q":"Arifmetik progressiyada a₁ = 5, d = 4. Dastlabki 10 had yigʻindisi nechaga teng?","ans":["230"],"e":"S₁₀ = 10 · (2 · 5 + 9 · 4) / 2 = 5 · 46 = 230."},{"t":"x","q":"Geometrik progressiyada b₁ = 3, q = 2. b₆ nechaga teng?","ans":["96"],"e":"b₆ = 3 · 2⁵ = 96."},{"t":"x","q":"log₂ 32 + log₃ 9 nechaga teng?","ans":["7"],"e":"log₂ 32 = 5, log₃ 9 = 2. Yigʻindi 7."},{"t":"x","q":"6 ta kishidan 2 kishilik qoʻmita necha usul bilan tuzilishi mumkin?","ans":["15"],"e":"C(6, 2) = 6 · 5 / 2 = 15."},{"t":"x","q":"Tomonlari 13, 14, 15 boʻlgan uchburchakning yuzi nechaga teng?","ans":["84"],"e":"Geron formulasi: p = 21, S = √(21 · 8 · 7 · 6) = √7056 = 84."},{"t":"x","q":"|2x − 6| = 10 tenglama ildizlarining yigʻindisi nechaga teng?","ans":["6"],"e":"2x − 6 = 10 → x = 8; 2x − 6 = −10 → x = −2. Yigʻindi 6."},{"t":"x","q":"f(x) = x² − 4x + 7 funksiyaning eng kichik qiymati nechaga teng?","ans":["3"],"e":"Uch had uchun tepa x = 2: f(2) = 4 − 8 + 7 = 3."},{"t":"x","q":"1, 2, 3, 4 raqamlaridan, raqamlarni takrorlamasdan, nechta uch xonali son tuzish mumkin?","ans":["24"],"e":"4 · 3 · 2 = 24."},{"t":"x","q":"x + y = 10 va x − y = 4 boʻlsa, x · y nechaga teng?","ans":["21"],"e":"x = 7, y = 3. x · y = 21."},{"t":"x","q":"A(1; 2) va B(7; 10) nuqtalar orasidagi masofa nechaga teng?","ans":["10"],"e":"√((7 − 1)² + (10 − 2)²) = √(36 + 64) = 10."},{"t":"x","q":"Silindr radiusi 3, balandligi 7. Uning hajmi π ning nechta karrasi?","ans":["63"],"e":"V = π · 3² · 7 = 63π."},{"t":"x","q":"cos 60° + sin 90° + tg 45° nechaga teng?","ans":["2.5","2,5"],"e":"0,5 + 1 + 1 = 2,5."},{"t":"x","q":"Narx 20 % ga oshirildi, keyin 20 % ga arzonlashtirildi. Boshlangʻich narx 500 soʻm boʻlsa, oxirgi narx necha soʻm?","ans":["480"],"e":"500 · 1,2 = 600; 600 · 0,8 = 480."},{"t":"x","q":"Poyezd 60 km/soat tezlik bilan 2,5 soat, keyin 80 km/soat bilan 1,5 soat yurdi. Oʻrtacha tezlik necha km/soat?","ans":["67.5","67,5"],"e":"Masofa: 150 + 120 = 270 km, vaqt 4 soat. 270 / 4 = 67,5."},{"t":"x","q":"Bir ishchi ishni 6 soatda, ikkinchisi 3 soatda bajaradi. Birga ishlasa, necha soatda bajaradi?","ans":["2"],"e":"1/6 + 1/3 = 1/2 ish bir soatda. Demak 2 soat."},{"t":"x","q":"7²⁰²⁶ sonning oxirgi raqami nechaga teng?","ans":["9"],"e":"7 ning darajalarida oxirgi raqam 7, 9, 3, 1 tarzida takrorlanadi. 2026 ni 4 ga boʻlsak, qoldiq 2, oxirgi raqam 9."},{"t":"x","q":"f(x) = x³ − 3x² + 2 funksiya uchun f′(3) nechaga teng?","ans":["9"],"e":"f′(x) = 3x² − 6x. f′(3) = 27 − 18 = 9."},{"t":"x","q":"∫ from 0 to 2 of 3x² dx integralning qiymati nechaga teng?","ans":["8"],"e":"Boshlangʻich funksiya x³. 2³ − 0 = 8."},{"t":"x","q":"x² + y² = 34 va xy = 15 boʻlsa, (x + y)² nechaga teng?","ans":["64"],"e":"(x + y)² = x² + y² + 2xy = 34 + 30 = 64."},{"t":"x","q":"Muntazam oltiburchak ichki burchaklarining yigʻindisi necha gradus?","ans":["720"],"e":"(6 − 2) · 180° = 720°."},{"t":"x","q":"3x − 7 < 11 tengsizlikning eng katta butun yechimi nechaga teng?","ans":["5"],"e":"3x < 18, x < 6. Eng katta butun son 5."},{"t":"x","q":"Ikkita tanga tashlanganda kamida bittasida gerb tushish ehtimoli qancha? (kasr yoki oʻnli kasr)","ans":["0.75","0,75","3/4"],"e":"Barcha natija 4 ta. Gerb umuman tushmaydigani 1 ta: 1 − 1/4 = 3/4."},{"t":"x","q":"EKUB(48, 180) nechaga teng?","ans":["12"],"e":"48 = 2⁴ · 3, 180 = 2² · 3² · 5. EKUB = 2² · 3 = 12."}]},"ona":{"items":[{"t":"m","q":"Oʻzbek tilida nechta unli tovush bor?","o":["6 ta","5 ta","8 ta","10 ta"],"e":"Oʻzbek tilida 6 ta unli tovush bor: a, o, u, e, i, oʻ."},{"t":"m","q":"Quyidagi harflardan qaysi biri unli tovushni bildiradi?","o":["a","b","d","k"],"e":"a unli tovushni bildiradi, qolganlari undosh."},{"t":"m","q":"Ot qaysi soʻroqlarga javob beradi?","o":["kim? nima?","qanday? qanaqa?","nima qildi?","qancha? nechta?"],"e":"Ot shaxs, narsa, hodisa nomini bildirib, kim? nima? soʻroqlariga javob beradi."},{"t":"m","q":"Sifat qaysi soʻroqlarga javob beradi?","o":["qanday? qanaqa?","kim? nima?","nima qildi?","qachon?"],"e":"Sifat belgini bildirib, qanday? qanaqa? soʻroqlariga javob beradi."},{"t":"m","q":"Feʼl qaysi soʻroqqa javob beradi?","o":["nima qildi?","kim?","qanday?","qancha?"],"e":"Feʼl harakat-holatni bildirib, nima qildi? nima qilyapti? kabi soʻroqlarga javob beradi."},{"t":"m","q":"Darak gap oxiriga qaysi tinish belgisi qoʻyiladi?","o":["Nuqta","Soʻroq belgisi","Vergul","Ikki nuqta"],"e":"Darak gap oxirida nuqta qoʻyiladi."},{"t":"m","q":"Soʻroq gap oxiriga qaysi tinish belgisi qoʻyiladi?","o":["Soʻroq belgisi (?)","Nuqta","Undov belgisi (!)","Tire"],"e":"Soʻroq gap oxirida soʻroq belgisi qoʻyiladi."},{"t":"m","q":"«Katta» soʻzining antonimi qaysi?","o":["kichik","baland","keng","yirik"],"e":"Antonim — qarama-qarshi maʼnoli soʻz. Katta ↔ kichik."},{"t":"m","q":"«Chiroyli» soʻzining sinonimi qaysi?","o":["goʻzal","xunuk","kichik","sekin"],"e":"Sinonim — maʼnodosh soʻz. Chiroyli ≈ goʻzal."},{"t":"m","q":"«Kitob» soʻzida nechta boʻgʻin bor?","o":["2 ta","1 ta","3 ta","4 ta"],"e":"Ki-tob: 2 boʻgʻin."},{"t":"m","q":"Quyidagilardan qaysi biri koʻplik shaklida?","o":["kitoblar","kitob","kitobim","kitobda"],"e":"-lar qoʻshimchasi koʻplikni bildiradi."},{"t":"m","q":"Gapning bosh boʻlaklari qaysilar?","o":["Ega va kesim","Aniqlovchi va hol","Toʻldiruvchi va hol","Ega va toʻldiruvchi"],"e":"Gapning bosh boʻlaklari ega va kesim."},{"t":"m","q":"Kishi ismlari qanday harf bilan yoziladi?","o":["Bosh harf bilan","Kichik harf bilan","Qoʻshtirnoq ichida","Faqat tirnoqsiz"],"e":"Atoqli otlar (kishi ismlari) bosh harf bilan yoziladi."},{"t":"m","q":"«Maktab» soʻzi qaysi soʻz turkumiga kiradi?","o":["Ot","Sifat","Feʼl","Son"],"e":"Maktab — narsa nomi, ot."},{"t":"m","q":"«Bordi» soʻzi qaysi soʻz turkumiga kiradi?","o":["Feʼl","Ot","Sifat","Ravish"],"e":"Bordi harakatni bildiradi — feʼl."},{"t":"m","q":"Oʻzbek tilida nechta kelishik bor?","o":["6 ta","4 ta","5 ta","7 ta"],"e":"Bosh, qaratqich, tushum, joʻnalish, oʻrin-payt va chiqish kelishiklari."},{"t":"m","q":"Qaratqich kelishigining qoʻshimchasi qaysi?","o":["-ning","-ni","-ga","-da"],"e":"Qaratqich kelishigi: kimning? nimaning? — -ning."},{"t":"m","q":"Tushum kelishigining qoʻshimchasi qaysi?","o":["-ni","-ning","-dan","-da"],"e":"Tushum kelishigi: kimni? nimani? — -ni."},{"t":"m","q":"Joʻnalish kelishigining qoʻshimchasi qaysi?","o":["-ga","-ni","-dan","-ning"],"e":"Joʻnalish kelishigi: kimga? nimaga? qayerga? — -ga."},{"t":"m","q":"Chiqish kelishigining qoʻshimchasi qaysi?","o":["-dan","-da","-ga","-ni"],"e":"Chiqish kelishigi: kimdan? nimadan? qayerdan? — -dan."},{"t":"m","q":"Oʻrin-payt kelishigining qoʻshimchasi qaysi?","o":["-da","-dan","-ni","-ning"],"e":"Oʻrin-payt kelishigi: kimda? nimada? qayerda? — -da."},{"t":"m","q":"Omonim soʻzlar qanday soʻzlar?","o":["Shakli bir xil, maʼnosi har xil","Maʼnosi bir xil, shakli har xil","Maʼnosi qarama-qarshi","Tovushlari oʻxshash, maʼnosi bir xil"],"e":"Masalan: «tish» (organ) va «tish» (arra tishi)."},{"t":"m","q":"Quyidagi juftliklardan qaysi biri antonim?","o":["yorugʻ — qorongʻu","baland — uzun","katta — yirik","aqlli — dono"],"e":"Yorugʻ va qorongʻu qarama-qarshi maʼnoli soʻzlar."},{"t":"m","q":"Qaysi soʻzda egalik qoʻshimchasi bor?","o":["kitobim","kitoblar","kitobni","kitobda"],"e":"-im qoʻshimchasi «mening» maʼnosini bildiradi, bu egalik qoʻshimchasi."},{"t":"m","q":"Qaysi soʻz -lik qoʻshimchasi yordamida yasalgan?","o":["doʻstlik","doʻstim","doʻstlar","doʻstga"],"e":"-lik soʻz yasovchi qoʻshimcha: doʻst → doʻstlik."},{"t":"m","q":"«Men maktabga bordim» gapida ega qaysi?","o":["Men","maktabga","bordim","Gapda ega yoʻq"],"e":"Ega kim? soʻrogʻiga javob beradi: kim bordi? — Men."},{"t":"m","q":"«Men maktabga bordim» gapida kesim qaysi?","o":["bordim","Men","maktabga","Gapda kesim yoʻq"],"e":"Kesim ega haqida xabar beradi: bordim."},{"t":"m","q":"«Men kitob oʻqidim» gapida toʻldiruvchi qaysi?","o":["kitob","Men","oʻqidim","Gapda toʻldiruvchi yoʻq"],"e":"Nimani oʻqidim? — kitob. Bu toʻldiruvchi."},{"t":"m","q":"Quyidagilardan qaysi biri soʻroq gap?","o":["Qayerga ketyapsan?","Men uyga ketyapman.","Uyga ket!","Qanday yaxshi kun!"],"e":"Soʻroq gap javob talab qiladi va oxirida soʻroq belgisi qoʻyiladi."},{"t":"m","q":"Tutuq belgisi qaysi soʻzda toʻgʻri qoʻllangan?","o":["maʼno","mano","ma-no","ma/no"],"e":"Maʼno soʻzida tutuq belgisi (ʼ) yoziladi."},{"t":"m","q":"Quyidagilardan qaysi biri sifatdosh?","o":["oʻqigan","oʻqib","oʻqish","oʻqidi"],"e":"-gan qoʻshimchasi sifatdosh yasaydi: oʻqigan bola."},{"t":"m","q":"Quyidagilardan qaysi biri ravishdosh?","o":["oʻqib","oʻqigan","oʻqish","oʻqiydi"],"e":"-ib qoʻshimchasi ravishdosh yasaydi: oʻqib chiqdi."},{"t":"m","q":"Quyidagilardan qaysi biri harakat nomi?","o":["oʻqish","oʻqib","oʻqigan","oʻqidim"],"e":"-ish qoʻshimchasi harakat nomini hosil qiladi."},{"t":"m","q":"Feʼl zamonlari nechta?","o":["3 ta (oʻtgan, hozirgi, kelasi)","2 ta","4 ta","5 ta"],"e":"Feʼl zamonlari oʻtgan, hozirgi va kelasi zamonga boʻlinadi."},{"t":"m","q":"Quyidagilardan qaysi biri koʻmakchi?","o":["bilan","va","ham","faqat"],"e":"«bilan» koʻmakchi: qalam bilan yozdi."},{"t":"m","q":"Quyidagilardan qaysi biri bogʻlovchi?","o":["lekin","bilan","faqat","ey"],"e":"«lekin» bogʻlovchi, ikki gap yoki boʻlakni bogʻlaydi."},{"t":"m","q":"Quyidagilardan qaysi biri yuklama?","o":["faqat","lekin","bilan","va"],"e":"«faqat» yuklama, gapga qoʻshimcha maʼno beradi."},{"t":"m","q":"Quyidagilardan qaysi biri undov soʻz?","o":["Voy","Uy","Qalam","Yaxshi"],"e":"Undov soʻzlar his-tuygʻuni bildiradi: voy, oh, afsus."},{"t":"m","q":"Quyidagilardan qaysi biri juft soʻz?","o":["ota-ona","ota","onaning","kattalar"],"e":"Juft soʻz ikki mustaqil soʻzdan tuzilib, defis bilan yoziladi."},{"t":"m","q":"Qaysi soʻz toʻgʻri yozilgan?","o":["maʼno","mano","maʻno-","maʼnoo"],"e":"Tutuq belgisi (ʼ) bilan: maʼno."},{"t":"m","q":"Ikki va undan ortiq sodda gapdan tuzilgan gap nima deyiladi?","o":["Qoʻshma gap","Sodda gap","Yigʻiq gap","Darak gap"],"e":"Qoʻshma gap tarkibida ikki va undan ortiq sodda gap boʻladi."},{"t":"m","q":"«Qizil olma yedim» gapida aniqlovchi qaysi?","o":["qizil","olma","yedim","Gapda aniqlovchi yoʻq"],"e":"Aniqlovchi narsaning belgisini bildiradi: qanday olma? — qizil."},{"t":"m","q":"«Bola tez yugurdi» gapida hol qaysi?","o":["tez","Bola","yugurdi","Gapda hol yoʻq"],"e":"Hol harakat belgisini bildiradi: qanday yugurdi? — tez."},{"t":"m","q":"Quyidagilardan qaysi biri soʻz yasovchi qoʻshimcha bilan yasalgan?","o":["ishchi","kitoblar","uyda","uyim"],"e":"-chi soʻz yasovchi qoʻshimcha: ish → ishchi. Qolganlari shakl yasovchi."},{"t":"m","q":"Qaysi birikmada koʻchma maʼno bor?","o":["oltin qoʻl (usta kishi)","oltin uzuk","temir eshik","oq qogʻoz"],"e":"«Oltin qoʻl» — mohir usta degan koʻchma maʼnoda."},{"t":"m","q":"Qaysi gapda tinish belgilari toʻgʻri qoʻyilgan?","o":["Aftidan, yomgʻir yogʻadi.","Aftidan yomgʻir, yogʻadi.","Aftidan yomgʻir yogʻadi,.","Aftidan; yomgʻir yogʻadi."],"e":"Kirish soʻz vergul bilan ajratiladi: Aftidan, ..."},{"t":"m","q":"Qaysi gapda undalma toʻgʻri ajratilgan?","o":["Doʻstlarim, mehmonga keling.","Doʻstlarim mehmonga, keling.","Doʻstlarim mehmonga keling,.","Doʻstlarim; mehmonga keling."],"e":"Undalma gapda vergul bilan ajratiladi."},{"t":"m","q":"Qaysi gapda uyushiq boʻlaklar toʻgʻri ajratilgan?","o":["Bogʻda olma, nok, oʻrik oʻsadi.","Bogʻda olma nok oʻrik oʻsadi.","Bogʻda, olma nok, oʻrik oʻsadi.","Bogʻda olma, nok oʻrik, oʻsadi."],"e":"Uyushiq boʻlaklar orasiga vergul qoʻyiladi."},{"t":"m","q":"Qaysi gapda tinish belgisi toʻgʻri?","o":["U kelmoqchi edi, lekin kela olmadi.","U kelmoqchi edi lekin, kela olmadi.","U kelmoqchi edi lekin kela olmadi,.","U kelmoqchi edi; lekin, kela olmadi."],"e":"«Lekin» bogʻlovchisidan oldin vergul qoʻyiladi."},{"t":"m","q":"Qaysi soʻz qoʻshib yoziladi?","o":["bugun","bu kun","bu-kun","bu_kun"],"e":"«Bugun» qoʻshib yoziladi."},{"t":"m","q":"Qaysi juftlik toʻgʻri yozilgan?","o":["tez-tez","tez tez","teztez","tez,tez"],"e":"Takroriy soʻzlar defis bilan yoziladi: tez-tez."},{"t":"m","q":"«Koʻrinmoq» feʼli qaysi nisbatda?","o":["Oʻzlik nisbat","Orttirma nisbat","Birgalik nisbat","Majhul nisbat"],"e":"-in- qoʻshimchasi oʻzlik nisbatni hosil qiladi."},{"t":"m","q":"«Yozdirmoq» feʼli qaysi nisbatda?","o":["Orttirma nisbat","Oʻzlik nisbat","Birgalik nisbat","Majhul nisbat"],"e":"-dir- qoʻshimchasi orttirma nisbat yasaydi."},{"t":"m","q":"«Yozishmoq» feʼli qaysi nisbatda?","o":["Birgalik nisbat","Oʻzlik nisbat","Orttirma nisbat","Majhul nisbat"],"e":"-ish- qoʻshimchasi birgalik nisbatni bildiradi."},{"t":"m","q":"«Yozilmoq» feʼli qaysi nisbatda?","o":["Majhul nisbat","Oʻzlik nisbat","Orttirma nisbat","Birgalik nisbat"],"e":"-il- qoʻshimchasi majhul nisbat yasaydi."},{"t":"m","q":"Feʼlning shaxs va son boʻyicha oʻzgarishi nima deyiladi?","o":["Tuslanish","Turlanish","Qoʻshimcha","Nisbat"],"e":"Feʼl tuslanadi, ot esa kelishik bilan turlanadi."},{"t":"m","q":"Quyidagilardan qaysi birida faqat mustaqil soʻz turkumlari keltirilgan?","o":["Ot, sifat, son, feʼl","Koʻmakchi, bogʻlovchi, yuklama","Ot, bogʻlovchi, undov","Sifat, yuklama, koʻmakchi"],"e":"Mustaqil turkumlarga ot, sifat, son, olmosh, feʼl va ravish kiradi."},{"t":"m","q":"Quyidagilardan qaysi biri tartib son?","o":["beshinchi","besh","beshta","beshta-beshta"],"e":"-inchi qoʻshimchasi tartib son yasaydi."},{"t":"m","q":"Quyidagilardan qaysi biri kishilik olmoshi?","o":["biz","bu","kim","hamma"],"e":"Kishilik olmoshlari: men, sen, u, biz, siz, ular."},{"t":"m","q":"Quyidagilardan qaysi biri ravish?","o":["tezda","tez-tez","bola","yugur"],"e":"«Tezda» harakatning payt-belgisini bildiruvchi ravish."},{"t":"m","q":"Uyushiq boʻlaklar nima?","o":["Bir xil soʻroqqa javob beruvchi bir turdagi boʻlaklar","Gapning bosh boʻlaklari","Faqat kesimlar","Ikkita gap"],"e":"Uyushiq boʻlaklar bir xil soʻroqqa javob beradi va bir boʻlakka bogʻlanadi."},{"t":"m","q":"Qaysi soʻz sinonimik qatorga kirmaydi: goʻzal, chiroyli, husndor, yomon?","o":["yomon","goʻzal","chiroyli","husndor"],"e":"Yomon boshqa maʼnoli soʻz, qolganlari maʼnodosh."},{"t":"m","q":"«Koʻngli ochiq odam» birikmasidagi «koʻngli ochiq» nimani anglatadi?","o":["Ochiq, samimiy, dilkash","Xafa","Betob","Jahldor"],"e":"«Koʻngli ochiq» — samimiy, dilkash degan maʼnoda."},{"t":"m","q":"Quyidagilardan qaysi biri atoqli ot?","o":["Samarqand","shahar","daryo","togʻ"],"e":"Atoqli otlar yakka obyektning nomi: Samarqand, Zarafshon."},{"t":"m","q":"«U keldi va oʻtirdi» gapida nechta kesim bor?","o":["2 ta","1 ta","3 ta","Kesim yoʻq"],"e":"«Keldi» va «oʻtirdi» — ikkita uyushiq kesim."},{"t":"m","q":"«Agar yomgʻir yogʻsa, biz uyda qolamiz.» Ergash gap turini aniqlang.","o":["Shart ergash gapli qoʻshma gap","Payt ergash gapli qoʻshma gap","Sabab ergash gapli qoʻshma gap","Maqsad ergash gapli qoʻshma gap"],"e":"«Agar» shart maʼnosini bildiradi."},{"t":"m","q":"«Ish tugagach, uyga qaytdik.» Ergash gap turini aniqlang.","o":["Payt ergash gapli qoʻshma gap","Shart ergash gapli qoʻshma gap","Sabab ergash gapli qoʻshma gap","Toʻsiqsiz ergash gapli qoʻshma gap"],"e":"«-gach» qoʻshimchasi payt maʼnosini bildiradi."},{"t":"m","q":"Qaysi soʻzda egalik qoʻshimchasi qoʻshilganda unli tushishi hodisasi bor?","o":["oʻrin → oʻrnim","kitob → kitobim","uy → uyim","qoʻl → qoʻlim"],"e":"«Oʻrin»ga -im qoʻshilganda «i» tovushi tushib, «oʻrnim» boʻladi."},{"t":"m","q":"Quyidagi soʻzlardan qaysi biri oʻzbek tilining oʻz (turkiy) qatlamiga kiradi?","o":["koʻz","kitob","daftar","maktab"],"e":"«Koʻz» turkiy soʻz. Kitob va maktab arabcha, daftar forscha."},{"t":"m","q":"Oʻzbek adabiy tilining asoschisi deb kim eʼtirof etiladi?","o":["Alisher Navoiy","Abdulla Qodiriy","Zahiriddin Bobur","Abdulla Avloniy"],"e":"Navoiy asarlari bilan oʻzbek adabiy tili yuksak darajaga koʻtarilgan."}]}};
+
+var LET = ["A", "B", "C", "D"];
+var PRACTICE_LEN = 10;
+var PASS_PCT = 63.55;
+
+/* Darajalar: savol raqami oraligʻi va xom ball. Expert blokining xom yigʻindisi 34,9 (25 savolga teng boʻlinadi).
+   Hammasi 100 ballga keltiriladi, shuning uchun nisbat 1,5 : 2,5 : 4,5 saqlanadi. */
+var LV = [
+  { k: "oson",   name: "Oson",   from: 1,  to: 15, raw: 1.5 },
+  { k: "orta",   name: "Oʻrta",  from: 16, to: 30, raw: 2.5 },
+  { k: "qiyin",  name: "Qiyin",  from: 31, to: 45, raw: 4.5 },
+  { k: "expert", name: "Expert", from: 46, to: 70, raw: 34.9 / 25 }
+];
+var RAW_TOTAL = LV.reduce(function (s, l) { return s + (l.to - l.from + 1) * l.raw; }, 0);
+var SCALE = 100 / RAW_TOTAL;
+function pts(lv) { return LV[lv].raw * SCALE; }
+function lvOf(num) {
+  for (var i = 0; i < LV.length; i++) if (num >= LV[i].from && num <= LV[i].to) return i;
+  return 0;
+}
+function f1(x) { return (Math.round(x * 10) / 10).toFixed(1).replace(".", ","); }
+function f2(x) { return (Math.round(x * 100) / 100).toFixed(2).replace(".", ","); }
+
+var SUBJECTS = {
+  geo: { name: "Geografiya", cls: "s-geo", mark: "GEO", desc: "Xaritalar, daryolar, togʻlar, davlatlar; expertda masshtab, vaqt va zichlik masalalari." },
+  tar: { name: "Tarix", cls: "s-tar", mark: "TAR", desc: "Temuriylar davri, allomalar, mustaqillik va jahon tarixi sanalari." },
+  py:  { name: "Python", cls: "s-py", mark: "PY", desc: "Sintaksis, tiplar, sikllar, funksiyalar; expertda kod natijasini oʻzingiz yozasiz." },
+  mat: { name: "Matematika", cls: "s-mat", mark: "MAT", desc: "Tenglamalar, geometriya, progressiya, hosila; expertda masalalar yechiladi." },
+  ona: { name: "Ona tili", cls: "s-ona", mark: "ONA", desc: "Imlo, soʻz turkumlari, kelishiklar, gap boʻlaklari va tinish belgilari." }
+};
+var ORDER = ["geo", "tar", "py", "mat", "ona"];
+
+var Q = {};
+ORDER.forEach(function (k) {
+  Q[k] = DATA[k].items.map(function (it, i) {
+    var o = Object.assign({}, it);
+    o.id = k + "-" + (i + 1);
+    o.num = i + 1;
+    o.lv = lvOf(i + 1);
+    return o;
+  });
+});
+
+/* ---------- Saqlash (faqat shu brauzerda) ---------- */
+var KEY = "sinov-maydoni-v2";
+var store = (function () {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+})();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+function stat(k) {
+  var s = store[k] || {};
+  return { best: s.best || 0, att: s.att || 0, date: s.date || "", lv: s.lv || null, wrong: Array.isArray(s.wrong) ? s.wrong : [] };
+}
+function putStat(k, s) { store[k] = s; save(); }
+
+/* ---------- Mavzu, seriya, reyting, nishonlar ---------- */
+function applyTheme() { document.documentElement.setAttribute("data-theme", store.theme === "light" ? "light" : "dark"); }
+function toggleTheme() { store.theme = store.theme === "light" ? "dark" : "light"; save(); applyTheme(); renderHome(); }
+applyTheme();
+
+function dayShift(iso, d) {
+  var p = iso.split("-");
+  var x = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + d);
+  function z(n) { return (n < 10 ? "0" : "") + n; }
+  return x.getFullYear() + "-" + z(x.getMonth() + 1) + "-" + z(x.getDate());
+}
+function curStreak() {
+  var s = store.streak;
+  if (!s || !s.last) return 0;
+  var t = todayISO();
+  return (s.last === t || s.last === dayShift(t, -1)) ? s.n : 0;
+}
+function touchDay() {
+  var t = todayISO();
+  var s = store.streak || { n: 0, best: 0, last: "" };
+  if (s.last === t) return;
+  s.n = s.last === dayShift(t, -1) ? s.n + 1 : 1;
+  if (s.n > s.best) s.best = s.n;
+  s.last = t;
+  store.streak = s;
+}
+function totalBest() { return ORDER.reduce(function (a, k) { return a + stat(k).best; }, 0); }
+function passedCount() { return ORDER.filter(function (k) { return stat(k).best >= PASS_PCT; }).length; }
+
+var RANKS = [
+  { min: 0,  name: "Yangi boshlovchi" },
+  { min: 20, name: "Izlanuvchi" },
+  { min: 40, name: "Bilimdon" },
+  { min: 60, name: "Mutaxassis" },
+  { min: 80, name: "Ekspert" },
+  { min: 95, name: "Ustoz" }
+];
+function rankInfo() {
+  var pct = totalBest() / ORDER.length;
+  var idx = 0;
+  RANKS.forEach(function (r, i) { if (pct >= r.min) idx = i; });
+  var nxt = RANKS[idx + 1] || null;
+  return { name: RANKS[idx].name, next: nxt, need: nxt ? (nxt.min - pct) * ORDER.length : 0 };
+}
+function badgeList() {
+  var sb = store.streak ? store.streak.best : 0;
+  var run = store.bestRun || 0, ans = store.answered || 0;
+  var top = ORDER.reduce(function (m, k) { return Math.max(m, stat(k).best); }, 0);
+  return [
+    { id: "sert", name: "Birinchi sertifikat", desc: "Bitta fandan oʻting", ok: passedCount() >= 1 },
+    { id: "besh", name: "Besh fan ustasi", desc: "Hamma 5 fandan oʻting", ok: passedCount() >= ORDER.length },
+    { id: "yuz", name: "Mukammal natija", desc: "Toʻliq testda 100 ball", ok: top >= 99.95 },
+    { id: "s3", name: "3 kunlik seriya", desc: "3 kun ketma-ket mashq qiling", ok: sb >= 3 },
+    { id: "s7", name: "7 kunlik seriya", desc: "7 kun ketma-ket mashq qiling", ok: sb >= 7 },
+    { id: "r10", name: "10 ta ketma-ket", desc: "10 ta toʻgʻri javob qatorasiga", ok: run >= 10 },
+    { id: "r25", name: "25 ta ketma-ket", desc: "25 ta toʻgʻri javob qatorasiga", ok: run >= 25 },
+    { id: "a100", name: "100 ta javob", desc: "Jami 100 ta savolga javob bering", ok: ans >= 100 }
+  ];
+}
+/* ---------- Umumiy reyting (ulashilgan havolada, bazada saqlanadi) ---------- */
+var board = { state: "wait", db: null, user: null, uid: null, rows: [], names: {}, last: "" };
+function pushScore() {
+  if (!board.db || !board.uid) return;
+  var data = { uid: board.uid, total: Math.round(totalBest() * 10) / 10, passed: passedCount(), streak: store.streak ? store.streak.best : 0 };
+  if (data.total <= 0) return;
+  var key = JSON.stringify(data);
+  if (board.last === key) return;
+  board.last = key;
+  try {
+    var p = board.db.doc("board/" + board.uid).set(Object.assign({ ts: Date.now() }, data));
+    if (p && p.catch) p.catch(function () {});
+  } catch (e) {}
+}
+function fillBoard() {
+  var el = document.getElementById("gboard");
+  if (!el) return;
+  var kids = [h("h3", {}, "Umumiy reyting")];
+  if (board.state === "off") {
+    kids.push(h("p", { class: "count" }, "Umumiy reyting bu yerda mavjud emas. Natijalaringiz shu qurilmada saqlanadi."));
+  } else if (board.state !== "on") {
+    kids.push(h("p", { class: "count" }, "Ulanmoqda…"));
+  } else if (!board.rows.length) {
+    kids.push(h("p", { class: "count" }, "Hali hech kim natija qoʻymagan. Toʻliq testni topshiring."));
+  } else {
+    var rows = board.rows.slice().sort(function (a, b) { return b.total - a.total; }).slice(0, 10);
+    kids.push(h("ol", { class: "gb" }, rows.map(function (r, i) {
+      var me = r.uid === board.uid;
+      return h("li", { class: me ? "me" : "" },
+        h("span", { class: "pos" }, i + 1),
+        h("div", { class: "who" }, h("span", {}, (board.names[r.uid] || "Foydalanuvchi") + (me ? " (siz)" : "")), h("small", {}, r.passed + " fan oʻtilgan · seriya " + r.streak + " kun")),
+        h("span", { class: "sc" }, f1(r.total) + " / 500"));
+    })));
+  }
+  el.replaceChildren.apply(el, kids);
+}
+function initBoard() {
+  if (typeof claude === "undefined" || !claude.use) { board.state = "off"; return; }
+  Promise.all([claude.use("db"), claude.use("user")]).then(function (r) {
+    if (!r[0] || !r[1]) { board.state = "off"; fillBoard(); return; }
+    board.db = r[0]; board.user = r[1];
+    return board.user.id().then(function (id) {
+      board.uid = id;
+      board.db.collection("board").onSnapshot(function (snap) {
+        board.rows = snap.docs.map(function (d) { return d.data(); }).filter(function (x) { return x && x.uid; });
+        board.state = "on";
+        fillBoard();
+        var ids = board.rows.map(function (x) { return x.uid; });
+        if (ids.length) {
+          board.user.profiles(ids).then(function (ps) {
+            ids.forEach(function (i) { board.names[i] = (ps && ps[i] && ps[i].name) || ""; });
+            fillBoard();
+          }).catch(function () {});
+        }
+      }, function () { board.state = "off"; fillBoard(); });
+      pushScore();
+    });
+  }).catch(function () { board.state = "off"; fillBoard(); });
+}
+initBoard();
+
+/* ---------- Taymer ---------- */
+var tickId = null;
+function limitFor(it) { return [30, 45, 60, 90][it.lv] || 60; }
+function fmt(ms) {
+  var s = Math.ceil(ms / 1000), m = Math.floor(s / 60), r = s % 60;
+  return m + ":" + (r < 10 ? "0" : "") + r;
+}
+function tmrText(it, fresh) {
+  if (quiz.tmode === "all") return fmt(Math.max(0, quiz.deadline - Date.now()));
+  if (it.ok !== null) return fmt(it.tleft || 0);
+  return fmt(fresh ? limitFor(it) * 1000 : Math.max(0, quiz.qEnd - Date.now()));
+}
+function stopTick() { if (tickId) { clearInterval(tickId); tickId = null; } }
+function startTick() { stopTick(); tickId = setInterval(tickTimer, 250); }
+function timeOut(it) {
+  it.timedOut = true; it.ok = false; it.picked = null; it.typed = "";
+  record(it);
+  renderQuiz();
+}
+function tickTimer() {
+  if (!quiz || quiz.done || quiz.tmode === "off") { stopTick(); return; }
+  var now = Date.now(), it = quiz.items[quiz.i];
+  var el = document.getElementById("tmr");
+  if (quiz.tmode === "all") {
+    var left = Math.max(0, quiz.deadline - now);
+    if (el) { el.textContent = fmt(left); el.classList.toggle("low", left < 60000); }
+    if (left <= 0) { quiz.timeUp = true; stopTick(); finish(); }
+  } else if (it.ok === null) {
+    var l = Math.max(0, quiz.qEnd - now);
+    if (el) { el.textContent = fmt(l); el.classList.toggle("low", l < 10000); }
+    if (l <= 0) timeOut(it);
+  }
+}
+function timerPanel() {
+  var opts = [["off", "Yoʻq"], ["q", "Har savolga"], ["all", "Umumiy vaqt"]];
+  var cur = store.timer === "q" || store.timer === "all" ? store.timer : "off";
+  var info = cur === "q" ? "Har savolga: Oson 30 s, Oʻrta 45 s, Qiyin 60 s, Expert 90 s. Vaqt tugasa, savol xato hisoblanadi."
+    : cur === "all" ? "Butun test uchun har savolga 1 daqiqadan: toʻliq test 70 daqiqa. Vaqt tugasa, test avtomatik yakunlanadi."
+    : "Taymer oʻchiq. Imtihon sharoitida topshirish uchun yoqing.";
+  return h("section", { class: "panel timerp" },
+    h("h3", {}, "Taymer"),
+    h("div", { class: "practice" }, opts.map(function (o) {
+      return h("button", { class: "chip" + (cur === o[0] ? " on" : ""), type: "button", "aria-pressed": cur === o[0] ? "true" : "false",
+        onclick: function () { store.timer = o[0]; save(); renderHome(); } }, o[1]);
+    })),
+    h("p", { class: "count" }, info));
+}
+
+/* ---------- Natijalar tarixi ---------- */
+function historyPanel() {
+  var hs = (store.hist || []).slice(-20);
+  if (!hs.length) {
+    return h("section", { class: "panel" }, h("h3", {}, "Natijalar tarixi"),
+      h("p", { class: "count" }, "Hali toʻliq test topshirilmagan. Natijalar shu yerda grafik bilan chiqadi."));
+  }
+  var W = 600, H = 180, L = 28, R = 10, T = 10, B = 14, n = hs.length;
+  function X(i) { return n === 1 ? L + (W - L - R) / 2 : L + (W - L - R) * i / (n - 1); }
+  function Y(v) { return T + (H - T - B) * (1 - v / 100); }
+  var g = "";
+  [0, 25, 50, 75, 100].forEach(function (v) {
+    g += '<line class="hg" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text class="ht" x="' + (L - 4) + '" y="' + (Y(v) + 3).toFixed(1) + '" text-anchor="end">' + v + '</text>';
+  });
+  g += '<line class="hp" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(PASS_PCT).toFixed(1) + '" y2="' + Y(PASS_PCT).toFixed(1) + '"/>';
+  ORDER.forEach(function (k) {
+    var pts = [];
+    hs.forEach(function (x, i) { if (x.k === k) pts.push([X(i), Y(x.sc)]); });
+    var cls = SUBJECTS[k].cls;
+    if (pts.length > 1) g += '<polyline class="hl ' + cls + '" points="' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '"/>';
+    pts.forEach(function (p) { g += '<circle class="hd ' + cls + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5"/>'; });
+  });
+  var svg = svgBox("", '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Oxirgi toʻliq testlar natijalari grafigi">' + g + '</svg>');
+  var recent = (store.hist || []).slice(-6).reverse();
+  return h("section", { class: "panel hist" },
+    h("h3", {}, "Natijalar tarixi"),
+    h("div", { class: "legend" }, ORDER.map(function (k) { return h("span", { class: "mark " + SUBJECTS[k].cls }, SUBJECTS[k].mark); }),
+      h("span", { class: "count" }, "Uzilgan chiziq: oʻtish bali " + f2(PASS_PCT))),
+    svg,
+    h("ul", { class: "hrec" }, recent.map(function (x) {
+      var ok = x.sc >= PASS_PCT;
+      return h("li", { class: SUBJECTS[x.k].cls },
+        h("span", { class: "mark" }, SUBJECTS[x.k].mark),
+        h("span", { class: "sc" }, f1(x.sc) + " / 100"),
+        h("span", { class: "tag " + (ok ? "ok" : "bad") }, ok ? "Oʻtdi" : "Oʻtmadi"),
+        h("span", { class: "count" }, fdate(x.d)));
+    })));
+}
+
+/* ---------- Sertifikatni rasm qilib yuklab olish ---------- */
+function drawCertPng(k) {
+  var st = stat(k), s = SUBJECTS[k];
+  var name = (store.name || "").trim() || "Ism-familiya";
+  var W = 1600, H = 1130, cx = W / 2;
+  var c = document.createElement("canvas"); c.width = W; c.height = H;
+  var x = c.getContext("2d");
+  var SERIF = '"Cormorant Garamond", Georgia, "Times New Roman", serif';
+  var SANS = 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
+  function say(t, px, y, family, fill, ls, weight, cxx, maxW) {
+    var lim = maxW || (W - 260);
+    x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillStyle = fill;
+    try { x.letterSpacing = (ls || 0) + "px"; } catch (e) {}
+    x.font = (weight || 400) + " " + px + "px " + family;
+    var w = x.measureText(t).width;
+    if (w > lim) { px = Math.floor(px * lim / w); x.font = (weight || 400) + " " + px + "px " + family; }
+    x.fillText(t, cxx == null ? cx : cxx, y);
+  }
+  function star(sx, sy, ro, ri, fill) {
+    x.beginPath();
+    for (var i = 0; i < 10; i++) {
+      var r = i % 2 === 0 ? ro : ri, a = (-90 + i * 36) * Math.PI / 180;
+      var px = sx + r * Math.cos(a), py = sy + r * Math.sin(a);
+      if (i) x.lineTo(px, py); else x.moveTo(px, py);
+    }
+    x.closePath(); x.fillStyle = fill; x.fill();
+  }
+  function goldGrad(y0, y1) {
+    var g = x.createLinearGradient(0, y0, 0, y1);
+    g.addColorStop(0, "#FBEBB4"); g.addColorStop(0.6, "#D6B14A"); g.addColorStop(1, "#B8902C");
+    return g;
+  }
+  var fg = x.createLinearGradient(0, 0, W, H);
+  fg.addColorStop(0, "#F4DE9A"); fg.addColorStop(0.32, "#B8902C"); fg.addColorStop(0.55, "#F0D78A"); fg.addColorStop(1, "#A98324");
+  x.fillStyle = fg; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#0B2D20"; x.fillRect(18, 18, W - 36, H - 36);
+  var gl = x.createRadialGradient(cx, 18, 20, cx, 18, 760);
+  gl.addColorStop(0, "rgba(30,110,78,0.55)"); gl.addColorStop(1, "rgba(11,45,32,0)");
+  x.fillStyle = gl; x.fillRect(18, 18, W - 36, H - 36);
+  x.lineWidth = 2; x.strokeStyle = "rgba(214,177,74,0.55)"; x.strokeRect(34, 34, W - 68, H - 68);
+  x.lineWidth = 1; x.strokeStyle = "rgba(214,177,74,0.35)"; x.strokeRect(50, 50, W - 100, H - 100);
+  x.strokeStyle = "#D6B14A"; x.lineWidth = 4;
+  [[72, 72, 1, 1], [W - 72, 72, -1, 1], [72, H - 72, 1, -1], [W - 72, H - 72, -1, -1]].forEach(function (p) {
+    x.beginPath(); x.moveTo(p[0] + p[2] * 70, p[1]); x.lineTo(p[0], p[1]); x.lineTo(p[0], p[1] + p[3] * 70); x.stroke();
+    star(p[0], p[1], 10, 4, "#D6B14A");
+  });
+
+  star(cx, 122, 24, 10, "#D6B14A");
+  say("SINOV MAYDONI", 26, 190, SANS, "#D6B14A", 9, 600);
+  say("MUTAXASSISLIK SERTIFIKATI", 96, 300, SERIF, goldGrad(225, 305), 5, 700, null, W - 240);
+  var g1 = x.createLinearGradient(cx - 260, 0, cx - 20, 0); g1.addColorStop(0, "rgba(214,177,74,0)"); g1.addColorStop(1, "#D6B14A");
+  var g2 = x.createLinearGradient(cx + 20, 0, cx + 260, 0); g2.addColorStop(0, "#D6B14A"); g2.addColorStop(1, "rgba(214,177,74,0)");
+  x.lineWidth = 2;
+  x.strokeStyle = g1; x.beginPath(); x.moveTo(cx - 260, 346); x.lineTo(cx - 20, 346); x.stroke();
+  x.strokeStyle = g2; x.beginPath(); x.moveTo(cx + 20, 346); x.lineTo(cx + 260, 346); x.stroke();
+  x.save(); x.translate(cx, 346); x.rotate(Math.PI / 4); x.fillStyle = "#D6B14A"; x.fillRect(-6, -6, 12, 12); x.restore();
+
+  say("USHBU SERTIFIKAT EGASI", 24, 408, SANS, "#9FB8A6", 6, 500);
+  say(name, 120, 520, SERIF, "#F1EBD6", 0, 700, null, W - 300);
+  say("quyidagi fan boʻyicha mutaxassislik sinovini muvaffaqiyatli topshirdi", 30, 592, SANS, "#D9D3BE", 0, 400, null, W - 300);
+  say(s.name, 82, 690, SERIF, "#F0D78A", 2, 700);
+
+  var rcx = cx, rcy = 805, rr = 76, val = Math.max(0, Math.min(100, st.best));
+  x.lineWidth = 10; x.lineCap = "round";
+  x.strokeStyle = "rgba(214,177,74,0.2)"; x.beginPath(); x.arc(rcx, rcy, rr, 0, Math.PI * 2); x.stroke();
+  x.strokeStyle = "#D6B14A"; x.beginPath(); x.arc(rcx, rcy, rr, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * val / 100); x.stroke();
+  say(f1(st.best), 46, rcy + 8, SANS, "#F0D78A", 0, 700, null, 120);
+  say("/ 100 ball", 18, rcy + 34, SANS, "#9FB8A6", 0, 400, null, 120);
+
+  if (Array.isArray(st.lv) && st.lv.length === LV.length) {
+    say(LV.map(function (l, i) { return l.name + " " + st.lv[i] + "/" + (l.to - l.from + 1); }).join("   ·   "), 24, 925, SANS, "#E7DFC2", 0, 400, null, W - 300);
+  }
+
+  x.lineWidth = 1.5; x.strokeStyle = "rgba(214,177,74,0.6)";
+  [[400], [1200]].forEach(function (p) { x.beginPath(); x.moveTo(p[0] - 170, 985); x.lineTo(p[0] + 170, 985); x.stroke(); });
+  say(fdate(st.date), 30, 1025, SANS, "#F1EBD6", 0, 500, 400, 340);
+  say("SANA", 16, 1052, SANS, "#9FB8A6", 4, 600, 400, 340);
+  say(gradeOf(st.best), 30, 1025, SANS, "#F1EBD6", 0, 500, 1200, 340);
+  say("DARAJA", 16, 1052, SANS, "#9FB8A6", 4, 600, 1200, 340);
+  var mg = x.createRadialGradient(cx - 14, 988 - 16, 4, cx, 988, 56);
+  mg.addColorStop(0, "#F7E3A0"); mg.addColorStop(0.55, "#C9A23C"); mg.addColorStop(1, "#8E6C1B");
+  x.fillStyle = mg; x.beginPath(); x.arc(cx, 988, 56, 0, Math.PI * 2); x.fill();
+  x.lineWidth = 2; x.strokeStyle = "rgba(11,45,32,0.55)"; x.beginPath(); x.arc(cx, 988, 44, 0, Math.PI * 2); x.stroke();
+  star(cx, 990, 24, 10, "rgba(11,45,32,0.85)");
+
+  say("Oʻtish bali " + f2(PASS_PCT) + ". Bu sertifikat Sinov maydoni mashq saytida oʻzini sinash uchun beriladi va rasmiy hujjat emas.", 17, 1095, SANS, "#9FB8A6", 0, 400, null, W - 300);
+  return c;
+}
+function runDl(k, b) {
+  var lab = b.textContent;
+  b.disabled = true;
+  function done(m) { b.textContent = m; b.disabled = false; setTimeout(function () { b.textContent = lab; }, 2500); }
+  var load = (document.fonts && document.fonts.load)
+    ? Promise.all([document.fonts.load('700 80px "Cormorant Garamond"'), document.fonts.load('600 20px Inter')]).catch(function () {})
+    : Promise.resolve();
+  load.then(function () {
+    var c = drawCertPng(k);
+    return new Promise(function (res) { c.toBlob(res, "image/png"); });
+  }).then(function (blob) {
+    if (!blob) throw new Error("blob");
+    return claude.use("downloads").then(function (d) {
+      if (!d) throw { code: "unavailable" };
+      return d.save({ filename: "Sertifikat " + SUBJECTS[k].name + ".png", data: blob });
+    });
+  }).then(function () { done("Saqlandi"); })
+    .catch(function (e) { done(e && e.code === "declined" ? "Bekor qilindi" : "Saqlab boʻmadi"); });
+}
+
+function newBadges() {
+  var seen = store.seen || [];
+  var fresh = badgeList().filter(function (b) { return b.ok && seen.indexOf(b.id) === -1; });
+  if (fresh.length) { store.seen = seen.concat(fresh.map(function (b) { return b.id; })); save(); }
+  return fresh;
+}
+function confetti(host) {
+  if (!host || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  var cols = ["#D6B14A", "#F0D78A", "#7BDCA4", "#7FD6C8", "#F2A9C6", "#AEBBF2"];
+  for (var i = 0; i < 32; i++) {
+    var s = document.createElement("i");
+    s.className = "cf";
+    s.style.left = Math.round(Math.random() * 100) + "%";
+    s.style.background = cols[i % cols.length];
+    s.style.animationDelay = (Math.random() * 0.6).toFixed(2) + "s";
+    host.append(s);
+  }
+}
+
+/* ---------- Javobni tekshirish (yozma javob) ---------- */
+function normAns(s) {
+  var t = String(s).trim().toLowerCase();
+  if (/^-?\d+,\d+$/.test(t)) t = t.replace(",", ".");
+  return t.replace(/\s+/g, "");
+}
+function sameAns(typed, list) {
+  var a = normAns(typed);
+  if (a === "") return false;
+  for (var i = 0; i < list.length; i++) {
+    var b = normAns(list[i]);
+    if (a === b) return true;
+    if (/^-?\d+(\.\d+)?$/.test(a) && /^-?\d+(\.\d+)?$/.test(b) && Number(a) === Number(b)) return true;
+  }
+  return false;
+}
+
+/* ---------- Yordamchilar ---------- */
+var app = document.getElementById("app");
+function h(tag, props) {
+  var el = document.createElement(tag);
+  var p = props || {};
+  Object.keys(p).forEach(function (k) {
+    var v = p[k];
+    if (k === "class") el.className = v;
+    else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) el.setAttribute(k, v);
+  });
+  Array.prototype.slice.call(arguments, 2).forEach(function add(c) {
+    if (Array.isArray(c)) { c.forEach(add); return; }
+    if (c == null || c === false) return;
+    el.append(c.nodeType ? c : document.createTextNode(String(c)));
+  });
+  return el;
+}
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function bar(pct) {
+  var i = h("i");
+  i.style.width = Math.max(0, Math.min(100, pct)) + "%";
+  return h("div", { class: "bar", role: "presentation" }, i);
+}
+
+/* ---------- Bosh sahifa ---------- */
+var quiz = null;
+
+function statsRow() {
+  var r = rankInfo(), sb = store.streak ? store.streak.best : 0;
+  function tile(lab, val, unit, sub) {
+    return h("div", { class: "stat" },
+      h("span", { class: "lab" }, lab),
+      h("span", { class: "val" }, val, unit ? h("small", {}, " " + unit) : null),
+      h("span", { class: "sub" }, sub));
+  }
+  return h("div", { class: "stats" },
+    tile("Kunlik seriya", curStreak(), "kun", "Rekord: " + sb + " kun"),
+    tile("Umumiy ball", f1(totalBest()), "/ 500", r.name),
+    tile("Toʻgʻri seriya", store.bestRun || 0, "ta", "Eng uzun ketma-ket"),
+    tile("Javoblar", store.answered || 0, "ta", passedCount() + " / " + ORDER.length + " fan oʻtildi"));
+}
+function ratingPanel() {
+  setTimeout(fillBoard, 0);
+  var r = rankInfo();
+  var list = ORDER.map(function (k) { return { k: k, st: stat(k) }; }).sort(function (a, b) { return b.st.best - a.st.best; });
+  return h("section", { class: "panel" },
+    h("div", { class: "gboard", id: "gboard" }),
+    h("h3", {}, "Fanlar reytingi"),
+    h("div", { class: "rank" },
+      h("b", {}, r.name),
+      h("span", { class: "count" }, r.next ? "Keyingi daraja: " + r.next.name + " (yana " + f1(r.need) + " ball)" : "Eng yuqori daraja")),
+    h("ol", { class: "lb" }, list.map(function (x, i) {
+      var s = SUBJECTS[x.k];
+      return h("li", { class: s.cls },
+        h("span", { class: "pos" }, i + 1),
+        h("span", { class: "mark" }, s.mark),
+        h("div", { class: "nm" }, h("span", {}, s.name), bar(x.st.best)),
+        h("span", { class: "sc" }, x.st.att ? f1(x.st.best) : "—"));
+    })));
+}
+function badgePanel() {
+  var list = badgeList();
+  var got = list.filter(function (b) { return b.ok; }).length;
+  return h("section", { class: "panel" },
+    h("h3", {}, "Nishonlar · " + got + " / " + list.length),
+    h("div", { class: "badges" }, list.map(function (b) {
+      return h("div", { class: "bdg" + (b.ok ? " on" : "") },
+        h("i", { class: "st" }, b.ok ? "Ochildi" : "Yopiq"),
+        h("b", {}, b.name),
+        h("span", {}, b.desc));
+    })));
+}
+
+function goHome() {
+  quiz = null;
+  renderHome();
+  window.scrollTo(0, 0);
+}
+
+function card(k) {
+  var s = SUBJECTS[k], st = stat(k);
+  var passed = st.best >= PASS_PCT;
+  return h("section", { class: "card " + s.cls },
+    h("div", { class: "card-top" },
+      h("span", { class: "mark" }, s.mark),
+      h("span", { class: "count" }, Q[k].length + " ta savol")),
+    h("h2", {}, s.name),
+    h("p", { class: "desc" }, s.desc),
+    bar(st.best),
+    h("div", { class: "meta" },
+      st.att
+        ? [h("span", {}, "Eng yaxshi: " + f1(st.best) + " / 100"), h("span", { class: "tag " + (passed ? "ok" : "bad") }, passed ? "Oʻtdi" : "Oʻtmadi"), h("span", {}, st.att + " ta urinish")]
+        : h("span", {}, "Hali toʻliq test topshirilmagan")),
+    h("div", { class: "actions" },
+      h("button", { class: "btn primary", type: "button", onclick: function () { startQuiz(k, "full"); } }, "Toʻliq test (70)"),
+      st.wrong.length ? h("button", { class: "btn", type: "button", onclick: function () { startQuiz(k, "wrong"); } }, "Xatolar (" + st.wrong.length + ")") : null,
+      passed ? h("button", { class: "btn", type: "button", onclick: function () { renderCert(k); window.scrollTo(0, 0); } }, "Sertifikat") : null),
+    h("div", { class: "practice" },
+      h("span", { class: "lab" }, "Mashq:"),
+      LV.map(function (l, i) {
+        return h("button", { class: "chip", type: "button", onclick: function () { startQuiz(k, "level", i); } }, l.name);
+      }))
+  );
+}
+
+function renderHome() {
+  app.replaceChildren(
+    h("header", { class: "hero" },
+      h("div", { class: "hero-top" },
+        h("span", { class: "eyebrow" }, brandMark(), "Bilim sinovi"),
+        h("button", { class: "btn ghost theme", type: "button", onclick: toggleTheme }, store.theme === "light" ? "Qorongʻi rejim" : "Yorugʻ rejim")),
+      h("h1", {}, "Sinov maydoni"),
+      h("p", { class: "lead" }, "Geografiya, tarix, Python, matematika va ona tili. Har bir fanda 70 ta savol, javobdan keyin izoh koʻrsatiladi.")
+    ),
+    statsRow(),
+    timerPanel(),
+    h("div", { class: "rules" },
+      h("h3", {}, "Toʻliq test: darajalar va ballar"),
+      h("div", { class: "lvgrid" }, LV.map(function (l, i) {
+        var n = l.to - l.from + 1;
+        return h("div", { class: "lvbox" },
+          h("b", {}, l.name),
+          h("span", {}, l.from + "–" + l.to + "-savol, " + n + " ta"),
+          h("span", {}, f2(pts(i)) + " ball / savol"));
+      })),
+      h("p", { class: "pass" }, "Har fan 100 ball. Oʻtish bali: ", h("strong", {}, f2(PASS_PCT) + " ball"), " (635,5 / 1000). Oʻtgan fan uchun mutaxassislik sertifikati beriladi. Expert savollarda javobni oʻzingiz yozasiz. Har daraja ichida savollar va variantlar har safar aralashib chiqadi.")
+    ),
+    h("div", { class: "grid" }, ORDER.map(card)),
+    ratingPanel(),
+    historyPanel(),
+    badgePanel(),
+    h("p", { class: "foot" }, "Xato qilgan savollaringiz saqlanadi va “Xatolar” tugmasi bilan alohida takrorlanadi. Natijalar shu qurilmada turadi.")
+  );
+}
+
+/* ---------- Test ---------- */
+function startQuiz(k, mode, lv) {
+  var pool = Q[k];
+  var picked;
+  if (mode === "wrong") {
+    var w = stat(k).wrong;
+    pool = pool.filter(function (x) { return w.indexOf(x.id) !== -1; });
+    if (!pool.length) { renderHome(); return; }
+    picked = shuffle(pool);
+  } else if (mode === "level") {
+    picked = shuffle(pool.filter(function (x) { return x.lv === lv; })).slice(0, PRACTICE_LEN);
+  } else {
+    picked = [];   // daraja tartibi saqlanadi, har daraja ichida savollar aralashadi
+    LV.forEach(function (l, i) {
+      picked = picked.concat(shuffle(pool.filter(function (x) { return x.lv === i; })));
+    });
+  }
+  quiz = {
+    subj: k, mode: mode, lv: lv, i: 0, done: false, confirmEnd: false, run: 0, bestRun: 0, shown: -1, tmode: (store.timer === "q" || store.timer === "all") ? store.timer : "off", deadline: Date.now() + picked.length * 60000, qEnd: 0, timeUp: false,
+    items: picked.map(function (x, pos) {
+      var it = { id: x.id, num: x.num, pos: pos + 1, lv: x.lv, t: x.t, q: x.q, code: x.code, e: x.e, ans: x.ans, picked: null, typed: "", ok: null };
+      if (x.t === "m") {
+        it.opts = shuffle(x.o.map(function (t, idx) { return { t: t, ok: idx === 0 }; }));
+      }
+      return it;
+    })
+  };
+  renderQuiz();
+  window.scrollTo(0, 0);
+}
+
+function correctIndex(it) {
+  for (var i = 0; i < it.opts.length; i++) if (it.opts[i].ok) return i;
+  return -1;
+}
+function correctText(it) {
+  return it.t === "m" ? LET[correctIndex(it)] + ". " + it.opts[correctIndex(it)].t : it.ans[0];
+}
+
+function record(it) {
+  if (quiz.tmode === "q") it.tleft = Math.max(0, quiz.qEnd - Date.now());
+  if (it.ok) {
+    quiz.run++;
+    if (quiz.run > quiz.bestRun) quiz.bestRun = quiz.run;
+    if (quiz.run > (store.bestRun || 0)) store.bestRun = quiz.run;
+  } else { quiz.run = 0; }
+  store.answered = (store.answered || 0) + 1;
+  touchDay();
+  var st = stat(quiz.subj);
+  var pos = st.wrong.indexOf(it.id);
+  if (it.ok && pos !== -1) st.wrong.splice(pos, 1);
+  if (!it.ok && pos === -1) st.wrong.push(it.id);
+  putStat(quiz.subj, st);
+}
+
+function pick(idx) {
+  if (!quiz || quiz.done) return;
+  var it = quiz.items[quiz.i];
+  if (it.ok !== null || it.t !== "m" || idx < 0 || idx >= it.opts.length) return;
+  it.picked = idx;
+  it.ok = it.opts[idx].ok;
+  record(it);
+  renderQuiz();
+}
+
+function submitText() {
+  if (!quiz || quiz.done) return;
+  var it = quiz.items[quiz.i];
+  if (it.ok !== null || it.t !== "x") return;
+  var input = document.getElementById("ans");
+  var val = input ? input.value : "";
+  if (val.trim() === "") { if (input) input.focus(); return; }
+  it.typed = val.trim();
+  it.ok = sameAns(it.typed, it.ans);
+  record(it);
+  renderQuiz();
+}
+
+function next() {
+  if (!quiz || quiz.done) return;
+  if (quiz.items[quiz.i].ok === null) return;
+  if (quiz.i + 1 >= quiz.items.length) { finish(); return; }
+  quiz.i++;
+  quiz.confirmEnd = false;
+  renderQuiz();
+  window.scrollTo(0, 0);
+}
+
+function endClick() {
+  if (!quiz || quiz.done) return;
+  if (!quiz.confirmEnd) { quiz.confirmEnd = true; renderQuiz(); return; }
+  finish();
+}
+
+function modeLabel() {
+  if (quiz.mode === "full") return "Toʻliq test";
+  if (quiz.mode === "wrong") return "Xatolar";
+  return "Mashq: " + LV[quiz.lv].name;
+}
+
+function renderQuiz() {
+  var s = SUBJECTS[quiz.subj];
+  var it = quiz.items[quiz.i];
+  var n = quiz.items.length;
+  var answered = it.ok !== null;
+  var fresh = quiz.shown !== quiz.i;
+
+  var body;
+  if (it.t === "m") {
+    var right = correctIndex(it);
+    body = h("div", { class: "opts" }, it.opts.map(function (o, idx) {
+      var cls = "opt";
+      if (answered) {
+        if (idx === right) cls += " ok";
+        else if (idx === it.picked) cls += " bad";
+        else cls += " dim";
+      }
+      return h("button", { class: cls, type: "button", disabled: answered ? "" : false, onclick: function () { pick(idx); } },
+        h("span", { class: "letter" }, LET[idx]),
+        h("span", { class: "otext" }, o.t));
+    }));
+  } else {
+    var input = h("input", { id: "ans", type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false", placeholder: "Javobni yozing", value: it.typed || false, disabled: answered ? "" : false,
+      class: answered ? (it.ok ? "ok" : "bad") : "",
+      onkeydown: function (e) { if (e.key === "Enter") { e.preventDefault(); submitText(); } } });
+    body = h("div", { class: "answer" },
+      h("label", { for: "ans" }, "Javobingiz (son yoki qisqa matn)"),
+      h("div", { class: "arow" }, input,
+        answered ? null : h("button", { class: "btn primary", type: "button", onclick: submitText }, "Tekshirish")));
+  }
+
+  var fb = null;
+  if (answered) {
+    fb = h("div", { class: "fb " + (it.ok ? "ok" : "bad"), role: "status" },
+      h("strong", {}, it.ok ? "Toʻgʻri" : (it.timedOut ? "Vaqt tugadi. " : "") + "Notoʻgʻri. Toʻgʻri javob: " + correctText(it)),
+      it.e);
+  }
+
+  var last = quiz.i + 1 >= n;
+  var lvName = LV[it.lv].name;
+  var tagText = quiz.mode === "full" ? lvName + " · " + it.pos + "-savol · " + f2(pts(it.lv)) + " ball" : lvName;
+
+  app.replaceChildren(
+    h("div", { class: s.cls },
+      h("div", { class: "qhead" },
+        h("button", { class: "btn ghost", type: "button", onclick: goHome }, "← Orqaga"),
+        h("span", { class: "mark" }, s.mark),
+        h("span", { class: "count" }, modeLabel()),
+        h("span", { class: "spacer" }),
+        quiz.tmode !== "off" ? h("span", { class: "tmr", id: "tmr" }, tmrText(it, fresh)) : null,
+        quiz.run >= 2 ? h("span", { class: "runchip" }, "Seriya: " + quiz.run) : null,
+        h("span", { class: "qcount" }, (quiz.i + 1) + " / " + n),
+        h("button", { class: "btn ghost" + (quiz.confirmEnd ? " warn" : ""), type: "button", onclick: endClick }, quiz.confirmEnd ? "Rostdan yakunlaysizmi?" : "Yakunlash")),
+      h("div", { class: "qbar" }, bar(((quiz.i + (answered ? 1 : 0)) / n) * 100)),
+      h("div", { class: "qcard" },
+        h("span", { class: "lvtag" + (it.lv === 3 ? " expert" : "") }, tagText),
+        h("h2", { class: "qtext" }, it.q),
+        it.code ? h("pre", { class: "code" }, it.code) : null,
+        body,
+        fb,
+        answered ? h("div", { class: "nextrow" },
+          h("button", { class: "btn primary", type: "button", onclick: next }, last ? "Natijani koʻrish" : "Keyingi savol")) : null
+      ),
+      h("p", { class: "hint" }, it.t === "m" ? "Klaviatura: 1–4 yoki A–D javob tanlaydi, Enter keyingisiga oʻtadi." : "Javobni yozib Enter bosing. Keyingi savolga ham Enter bilan oʻtiladi.")
+    )
+  );
+  if (quiz.shown !== quiz.i) {
+    quiz.shown = quiz.i;
+    if (quiz.tmode === "q" && it.ok === null) quiz.qEnd = Date.now() + limitFor(it) * 1000;
+    if (quiz.tmode !== "off") startTick();
+    var qc = app.querySelector(".qcard");
+    if (qc) qc.classList.add("enter");
+  }
+  if (it.t === "x" && !answered) {
+    var el = document.getElementById("ans");
+    if (el) el.focus({ preventScroll: true });
+  }
+}
+
+/* ---------- Natija ---------- */
+function finish() {
+  quiz.done = true;
+  var items = quiz.items;
+  var res = LV.map(function () { return { total: 0, ok: 0 }; });
+  var score = 0, correct = 0, unanswered = 0;
+  items.forEach(function (it) {
+    res[it.lv].total++;
+    if (it.ok === null) unanswered++;
+    if (it.ok) { res[it.lv].ok++; correct++; score += pts(it.lv); }
+  });
+  if (quiz.mode === "full") {
+    var st = stat(quiz.subj);
+    st.att += 1;
+    if (score > st.best) { st.best = score; st.date = todayISO(); st.lv = res.map(function (x) { return x.ok; }); }
+    putStat(quiz.subj, st);
+  }
+  if (quiz.mode === "full") {
+    store.hist = (store.hist || []).concat([{ k: quiz.subj, sc: Math.round(score * 10) / 10, d: todayISO() }]).slice(-60);
+    save();
+  }
+  var fresh = newBadges();
+  pushScore();
+  renderResult({ res: res, score: score, correct: correct, unanswered: unanswered, fresh: fresh });
+  if (quiz.mode === "full" && score >= PASS_PCT) confetti(app.querySelector(".score"));
+  window.scrollTo(0, 0);
+}
+
+function renderResult(r) {
+  var k = quiz.subj, s = SUBJECTS[k];
+  var n = quiz.items.length;
+  var full = quiz.mode === "full";
+  var passed = r.score >= PASS_PCT;
+  var wrong = quiz.items.filter(function (it) { return it.ok === false; });
+  var left = stat(k).wrong.length;
+
+  var head;
+  if (full) {
+    head = h("div", { class: "score" },
+      h("div", { class: "big" }, f1(r.score), h("small", {}, " / 100")),
+      h("span", { class: "tag " + (passed ? "ok" : "bad") }, passed ? "Oʻtdi" : "Oʻtmadi"),
+      h("p", {}, r.correct + " / " + n + " ta toʻgʻri javob" + (r.unanswered ? ", " + r.unanswered + " ta javobsiz" : "")),
+      h("p", { class: "sub" }, "Oʻtish bali: " + f2(PASS_PCT) + (passed ? "" : ". Yana " + f2(PASS_PCT - r.score) + " ball yetishmaydi.")));
+  } else {
+    var pct = n ? Math.round((r.correct / n) * 100) : 0;
+    head = h("div", { class: "score" },
+      h("div", { class: "big" }, pct + "%"),
+      h("p", {}, r.correct + " / " + n + " ta toʻgʻri javob" + (r.unanswered ? ", " + r.unanswered + " ta javobsiz" : "")),
+      h("p", { class: "sub" }, "Mashq ballga hisoblanmaydi."));
+  }
+
+  head.append(h("div", { class: "streaknote" },
+    h("p", { class: "sub" }, "Eng uzun toʻgʻri javoblar seriyasi: " + quiz.bestRun + " · Kunlik seriya: " + curStreak() + " kun"),
+    h("p", { class: "sub" }, "Umumiy daraja: " + rankInfo().name + " (" + f1(totalBest()) + " / 500 ball)"),
+    quiz.timeUp ? h("p", { class: "newbadge" }, "Vaqt tugadi: test avtomatik yakunlandi.") : null,
+    r.fresh && r.fresh.length ? h("p", { class: "newbadge" }, "Yangi nishon: " + r.fresh.map(function (b) { return b.name; }).join(", ")) : null));
+
+  var table = null;
+  if (full) {
+    var rows = LV.map(function (l, i) {
+      return h("tr", {}, h("td", {}, l.name), h("td", {}, r.res[i].ok + " / " + r.res[i].total), h("td", {}, f1(r.res[i].ok * pts(i)) + " / " + f1(r.res[i].total * pts(i))));
+    });
+    table = h("div", { class: "tablewrap" }, h("table", {},
+      h("thead", {}, h("tr", {}, h("th", {}, "Daraja"), h("th", {}, "Toʻgʻri"), h("th", {}, "Ball"))),
+      h("tbody", {}, rows),
+      h("tfoot", {}, h("tr", {}, h("td", {}, "Jami"), h("td", {}, r.correct + " / " + n), h("td", {}, f1(r.score) + " / 100")))));
+  }
+
+  var review = wrong.map(function (it) {
+    return h("div", { class: "rv" },
+      h("p", { class: "num" }, it.pos + "-savol · " + LV[it.lv].name),
+      h("p", { class: "q" }, it.q),
+      it.code ? h("pre", { class: "code" }, it.code) : null,
+      h("p", { class: "line yours" }, "Sizning javobingiz: " + (it.timedOut ? "Vaqt tugadi" : it.t === "m" ? it.opts[it.picked].t : it.typed)),
+      h("p", { class: "line right" }, "Toʻgʻri javob: " + (it.t === "m" ? it.opts[correctIndex(it)].t : it.ans[0])),
+      h("p", { class: "why" }, it.e));
+  });
+
+  app.replaceChildren(
+    h("div", { class: s.cls },
+      h("div", { class: "qhead" },
+        h("span", { class: "mark" }, s.mark),
+        h("h2", {}, s.name + ": " + modeLabel().toLowerCase())),
+      head,
+      table,
+      h("div", { class: "actions" },
+        full && passed ? h("button", { class: "btn primary", type: "button", onclick: function () { renderCert(k); window.scrollTo(0, 0); } }, "Sertifikatni koʻrish") : null,
+        full ? h("button", { class: "btn", type: "button", onclick: function () { startQuiz(k, "full"); } }, "Qayta topshirish")
+             : h("button", { class: "btn primary", type: "button", onclick: function () { startQuiz(k, quiz.mode, quiz.lv); } }, "Yana mashq qilish"),
+        left ? h("button", { class: "btn", type: "button", onclick: function () { startQuiz(k, "wrong"); } }, "Xatolarni takrorlash (" + left + ")") : null,
+        h("button", { class: "btn", type: "button", onclick: goHome }, "Bosh sahifa")),
+      wrong.length
+        ? h("div", { class: "review" }, h("h3", {}, "Xato javoblar"), review)
+        : (r.unanswered ? null : h("p", { class: "perfect" }, "Barcha javoblar toʻgʻri."))
+    )
+  );
+}
+
+/* ---------- Sertifikat ---------- */
+function todayISO() {
+  var d = new Date();
+  function z(n) { return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
+}
+function fdate(iso) {
+  var p = String(iso || todayISO()).split("-");
+  return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : iso;
+}
+function gradeOf(score) {
+  if (score >= 90) return "Aʼlo daraja";
+  if (score >= 75) return "Yaxshi daraja";
+  return "Muvaffaqiyatli";
+}
+function starPts(cx, cy, ro, ri) {
+  var pts = [];
+  for (var i = 0; i < 10; i++) {
+    var r = i % 2 === 0 ? ro : ri;
+    var a = (-90 + i * 36) * Math.PI / 180;
+    pts.push((cx + r * Math.cos(a)).toFixed(2) + "," + (cy + r * Math.sin(a)).toFixed(2));
+  }
+  return pts.join(" ");
+}
+function svgBox(cls, html) {
+  var span = h("span", { class: cls, "aria-hidden": "true" });
+  span.innerHTML = html;
+  return span;
+}
+function brandMark() {
+  return svgBox("", '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="' + starPts(12, 12.5, 11, 4.6) + '" fill="currentColor"/></svg>');
+}
+function medalSvg() {
+  var teeth = [];
+  for (var i = 0; i < 40; i++) {
+    var r = i % 2 === 0 ? 44 : 41;
+    var a = (i * 9) * Math.PI / 180;
+    teeth.push((50 + r * Math.cos(a)).toFixed(2) + "," + (50 + r * Math.sin(a)).toFixed(2));
+  }
+  return svgBox("medal",
+    '<svg viewBox="0 0 100 122" xmlns="http://www.w3.org/2000/svg">' +
+    '<defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E3A0"/><stop offset="0.5" stop-color="#C9A23C"/><stop offset="1" stop-color="#8E6C1B"/></linearGradient></defs>' +
+    '<polygon points="30,78 18,118 34,110 44,121 52,84" fill="#17503A" stroke="#D6B14A" stroke-width="1.5"/>' +
+    '<polygon points="70,78 82,118 66,110 56,121 48,84" fill="#0F3626" stroke="#D6B14A" stroke-width="1.5"/>' +
+    '<polygon points="' + teeth.join(" ") + '" fill="url(#mg)"/>' +
+    '<circle cx="50" cy="50" r="34" fill="none" stroke="#0B2D20" stroke-opacity="0.55" stroke-width="1.5"/>' +
+    '<circle cx="50" cy="50" r="30" fill="#0B2D20" fill-opacity="0.18"/>' +
+    '<polygon points="' + starPts(50, 51, 19, 8) + '" fill="#0B2D20" fill-opacity="0.85"/></svg>');
+}
+function ringSvg(score) {
+  var R = 54, C = 2 * Math.PI * R;
+  var off = C * (1 - Math.max(0, Math.min(100, score)) / 100);
+  return svgBox("ring",
+    '<svg viewBox="0 0 132 132" xmlns="http://www.w3.org/2000/svg">' +
+    '<circle cx="66" cy="66" r="' + R + '" fill="none" stroke="#D6B14A" stroke-opacity="0.2" stroke-width="7"/>' +
+    '<circle cx="66" cy="66" r="' + R + '" fill="none" stroke="#D6B14A" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/>' +
+    '</svg><div class="val"><b>' + f1(score) + '</b><span>/ 100 ball</span></div>');
+}
+
+function renderCert(k) {
+  quiz = null;
+  var st = stat(k);
+  if (st.best < PASS_PCT) { renderHome(); return; }
+  var s = SUBJECTS[k];
+  var name = (store.name || "").trim();
+
+  var nameEl = h("div", { class: "cname" + (name ? "" : " empty"), id: "cname-out" }, name || "Ism-familiyangiz");
+  var input = h("input", { id: "cname", type: "text", autocomplete: "name", maxlength: "60", placeholder: "Masalan: Aliyev Vali", value: name || false,
+    oninput: function (e) {
+      var v = e.target.value.trim();
+      store.name = e.target.value;
+      save();
+      nameEl.textContent = v || "Ism-familiyangiz";
+      nameEl.className = "cname" + (v ? "" : " empty");
+    } });
+
+  var lvRow = Array.isArray(st.lv) && st.lv.length === LV.length
+    ? h("div", { class: "lvrow" }, LV.map(function (l, i) { return h("span", {}, l.name + " " + st.lv[i] + "/" + (l.to - l.from + 1)); }))
+    : null;
+
+  var dlBtn = h("button", { class: "btn primary", type: "button", hidden: "", onclick: function () { runDl(k, dlBtn); } }, "Rasm sifatida yuklab olish (PNG)");
+  if (typeof claude !== "undefined" && claude.use) {
+    claude.use("downloads").then(function (d) { if (d) dlBtn.hidden = false; }).catch(function () {});
+  }
+  var ring = ringSvg(st.best);
+  var brand = h("div", { class: "brand" }, brandMark(), h("span", {}, "Sinov maydoni"));
+  var rule = h("div", { class: "rule" }, h("i"));
+
+  app.replaceChildren(
+    h("div", { class: s.cls },
+      h("div", { class: "qhead" },
+        h("button", { class: "btn ghost", type: "button", onclick: goHome }, "← Bosh sahifa"),
+        h("span", { class: "mark" }, s.mark),
+        h("h2", {}, "Sertifikat")),
+      h("div", { class: "nameform" },
+        h("label", { for: "cname" }, "Sertifikatda chiqadigan ism-familiya"),
+        input),
+      h("div", { class: "frame" },
+        h("div", { class: "cert", role: "img", "aria-label": s.name + " fani boʻyicha mutaxassislik sertifikati" },
+          h("i", { class: "corner tl" }), h("i", { class: "corner tr" }), h("i", { class: "corner bl" }), h("i", { class: "corner br" }),
+          brand,
+          h("div", { class: "ctitle" }, "Mutaxassislik sertifikati"),
+          rule,
+          h("p", { class: "given" }, "Ushbu sertifikat egasi"),
+          nameEl,
+          h("p", { class: "ctext" }, "quyidagi fan boʻyicha mutaxassislik sinovini muvaffaqiyatli topshirdi"),
+          h("div", { class: "csubj" }, s.name),
+          ring,
+          lvRow,
+          h("div", { class: "cfoot" },
+            h("div", { class: "cfield" }, h("b", {}, fdate(st.date)), h("span", {}, "Sana")),
+            medalSvg(),
+            h("div", { class: "cfield" }, h("b", {}, gradeOf(st.best)), h("span", {}, "Daraja"))),
+          h("p", { class: "cnote" }, "Oʻtish bali " + f2(PASS_PCT) + ". Bu sertifikat Sinov maydoni mashq saytida oʻzini sinash uchun beriladi va rasmiy hujjat emas."))),
+      h("p", { class: "hint" }, "Sertifikatni PNG rasm qilib yuklab oling (tugma chiqsa) yoki ekran suratini oling. Ball oshsa, sertifikat eng yaxshi natijangiz bilan yangilanadi."),
+      h("div", { class: "actions", style: "margin-top:14px" },
+        dlBtn,
+        h("button", { class: "btn", type: "button", onclick: function () { startQuiz(k, "full"); } }, "Natijani oshirish uchun qayta topshirish"))
+    )
+  );
+}
+
+/* ---------- Klaviatura ---------- */
+document.addEventListener("keydown", function (e) {
+  if (!quiz || quiz.done || e.ctrlKey || e.metaKey || e.altKey) return;
+  var it = quiz.items[quiz.i];
+  var tag = e.target && e.target.tagName;
+  var onButton = e.target && e.target.closest && e.target.closest("button");
+  if (it.ok === null) {
+    if (it.t !== "m" || tag === "INPUT") return;
+    var key = e.key.toLowerCase();
+    var map = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+    if (Object.prototype.hasOwnProperty.call(map, key)) { e.preventDefault(); pick(map[key]); }
+  } else if ((e.key === "Enter" && !onButton) || e.key === "ArrowRight") {
+    e.preventDefault();
+    next();
+  }
+});
+
+renderHome();
+</script>
+
+</body></html>
